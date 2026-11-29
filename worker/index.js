@@ -1,7 +1,9 @@
-// Centauros BMX Race: sitio estático + lista de espera en D1.
+// Centauros BMX Race: sitio estático + lista de espera en D1 + panel /admin.
+import { atenderAdmin } from "./admin.js";
+
 const DOMINIO = "centaurosbmxrace.com";
 
-const ESQUEMA = `CREATE TABLE IF NOT EXISTS registros (
+export const ESQUEMA = `CREATE TABLE IF NOT EXISTS registros (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   creado TEXT NOT NULL DEFAULT (datetime('now')),
   estado TEXT NOT NULL DEFAULT 'espera',
@@ -74,6 +76,10 @@ export default {
     if (url.hostname === "www." + DOMINIO) {
       url.hostname = DOMINIO;
       return Response.redirect(url.toString(), 301);
+    }
+    if (/^\/admin(\/|\.html)?$/.test(url.pathname) || url.pathname.startsWith("/api/admin/")) {
+      try { return await atenderAdmin(request, env, url, ESQUEMA); }
+      catch (e) { console.error(e); return json({ ok: false, error: "Error del servidor: " + (e.message || e) }, 500); }
     }
     if (url.pathname === "/api/registro") {
       if (request.method !== "POST") return json({ ok: false }, 405);

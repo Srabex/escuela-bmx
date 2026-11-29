@@ -14,7 +14,15 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 ## Lista de espera (28 nov 2026)
 
 - Página `/registro` (`public/registro.html`): alumno (nombre completo, edad, nivel, experiencia, bici y casco) y tutor (nombre completo, parentesco, WhatsApp, correo opcional, cómo se enteró, comentarios) + casilla de aviso de datos. Guarda en D1 `centaurosbmx` (ID eef98d17-339a-4c97-a0d2-0cfbc5d32e59), tabla `registros` (se crea sola; `estado` = 'espera'). Worker `worker/index.js` (`/api/registro`, redirige www → raíz). Botón en `#inscripcion` de la portada.
-- Ver registros por ahora: D1 → `centaurosbmx` → Console: `SELECT * FROM registros ORDER BY id DESC`. Esta tabla es la base del panel de alumnos y pagos.
+- Los registros se ven y se inscriben en el panel `/admin` (pestaña Lista de espera). `estado`: espera, contactado, inscrito, descartado.
+
+## Panel administrativo `/admin` (28 nov 2026)
+
+- `public/admin.html` + `worker/admin.js` (rutas `/admin` y `/api/admin/*`). Misma D1 `centaurosbmx`; tablas nuevas que se crean solas: `alumnos` (nombre, edad, nivel Semillero/Nivel 1/Nivel 2/Por evaluar, estado activo/baja, cuota, alta, tutor, parentesco, telefono, correo, notas, registro_id) y `pagos` (alumno_id, concepto Mensualidad/Inscripción/Clase muestra/Otro, mes YYYY-MM, monto, fecha, metodo, nota, registro_por = correo del admin).
+- Pestañas: **Cobranza** (por mes: pagado / debe / meses atrás, botón Registrar pago y Recordar por WhatsApp al tutor), **Alumnos** (buscar, filtros, editar, historial, descargar CSV), **Lista de espera** (Inscribir → pasa a alumnos con cuota de su nivel; WhatsApp marca "contactado"; Descartar), **Pagos del mes** (por fecha de pago, total por forma de pago, borrar).
+- Mensualidades empiezan en `INICIO = "2027-01"` (en `admin.html`); un alumno debe desde max(INICIO, mes de alta). Cuota por defecto: Semillero $1,200, demás $1,000 (editable por alumno para descuentos).
+- **Acceso:** Cloudflare Access (team `asesorsebas`), app con rutas `centaurosbmxrace.com/admin` y `centaurosbmxrace.com/api/admin`. El Worker verifica el token de Access (`ACCESS_TEAM`, `ACCESS_AUD`) y que el correo esté en `ADMIN_EMAILS` (vars en `wrangler.jsonc`). Si `ACCESS_AUD` está vacío el panel responde 403 (cerrado, nunca abierto).
+- Probar en local: `node herramientas/dev.mjs` → http://localhost:8787/admin (D1 simulada con `node:sqlite`, sin login gracias a `DEV_EMAIL` solo en localhost).
 
 ## Marca (25 nov 2026, propuesta en revisión)
 

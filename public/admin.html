@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Centauros BMX Race</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#151618">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--asf:#151618;--dirt:#C47A3E;--red:#E1251B;--bg:#F6F4EF;--ink:#151618;--soft:#5E5B55;--card:#fff;--line:#DAD5CB;--ok:#1C7C45;--okbg:#E3F3E8;--warn:#9A5B12;--warnbg:#FBEFD9;--debe:#A3150D;--debebg:#FDE8E6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.cond{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1}
+header{background:var(--asf);color:#fff;padding:12px max(4vw,14px);display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header .marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:22px}
+header .marca small{color:var(--dirt);font-size:15px}
+header .yo{margin-left:auto;font-size:13px;color:#bdb8ae;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45vw}
+.wrap{max-width:980px;margin:0 auto;padding:14px max(3vw,12px) 80px}
+.mes{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 14px}
+.mes b{font-size:30px;min-width:9.5ch;text-align:center}
+.flecha{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font:700 24px/1 Barlow,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:700px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card span{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.card b{font-size:30px}
+.card.r b{color:var(--debe)}.card.g b{color:var(--ok)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -2px 12px;padding:2px;scrollbar-width:none}
+.tabs button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:700 15px Barlow,system-ui,sans-serif;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--asf);border-color:var(--asf);color:#fff}
+.tabs .n{display:inline-block;background:var(--red);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar input,.bar select{flex:1 1 160px}
+input,select,textarea{font:16px Barlow,sans-serif;min-height:46px;padding:9px 11px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:6px;font:700 15px Barlow,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:var(--red);color:#fff;white-space:nowrap}
+.btn.dark{background:var(--asf)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.wa{background:#1FAF55}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.lista{display:grid;gap:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.item h3{margin:0;font-size:17px;font-weight:700}
+.item .meta{font-size:14px;color:var(--soft)}
+.item .acc{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.item.clic{cursor:pointer}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.parcial{background:var(--warnbg);color:var(--warn)}
+.pill.debe{background:var(--debebg);color:var(--debe)}
+.pill.gris{background:#ECE9E2;color:var(--soft)}
+.nivel{display:inline-block;background:var(--asf);color:#fff;border-radius:6px 6px 2px 2px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:4px;vertical-align:2px}
+.nivel.Semillero{background:var(--dirt)}.nivel.Por{background:#8A867E}
+.vacio{background:var(--card);border:1.5px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--soft)}
+.aviso{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;font-weight:600;margin-bottom:10px}
+.total{display:flex;justify-content:space-between;font-weight:700;padding:8px 2px;border-top:1px solid var(--line);margin-top:4px}
+dialog{border:0;border-radius:12px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(21,22,24,.55)}
+dialog form{padding:18px;display:grid;gap:12px}
+dialog h2{margin:0;font-size:28px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+label span{font-weight:400;color:var(--soft)}
+.fila{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.err{background:var(--debebg);color:var(--debe);border-radius:6px;padding:10px 12px;font-weight:600}
+.hist{font-size:14px;display:grid;gap:4px;max-height:220px;overflow:auto}
+.hist div{display:flex;justify-content:space-between;gap:8px;background:var(--card);border-radius:6px;padding:6px 10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--asf);color:#fff;border-radius:8px;padding:10px 16px;font-weight:600;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.cargando{text-align:center;color:var(--soft);padding:40px}
+details summary{cursor:pointer;font-weight:700;color:var(--soft);padding:8px 2px}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca cond" href="/admin"><img src="/img/casco.webp" alt="" width="34" height="34" style="border-radius:8px"> Centauros <small>Panel</small></a>
+  <div class="yo" id="yo"></div>
+</header>
+
+<div class="wrap">
+  <div class="mes"><button class="flecha" id="mesAnt" aria-label="Mes anterior">‹</button><b class="cond" id="mesTxt"></b><button class="flecha" id="mesSig" aria-label="Mes siguiente">›</button></div>
+
+  <div class="cards">
+    <div class="card"><span>Alumnos activos</span><b class="cond" id="kActivos">–</b></div>
+    <div class="card g"><span>Cobrado este mes</span><b class="cond" id="kCobrado">–</b></div>
+    <div class="card r"><span id="kFaltaTxt">Falta por cobrar</span><b class="cond" id="kFalta">–</b></div>
+    <div class="card"><span>Lista de espera</span><b class="cond" id="kEspera">–</b></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="cobranza" aria-selected="true">Cobranza</button>
+    <button role="tab" data-tab="alumnos">Alumnos</button>
+    <button role="tab" data-tab="espera">Lista de espera <span class="n" id="nEspera" hidden></span></button>
+    <button role="tab" data-tab="pagos">Pagos del mes</button>
+  </div>
+
+  <div id="cargando" class="cargando">Cargando…</div>
+
+  <section id="t-cobranza" hidden>
+    <div id="avisoInicio" class="aviso" hidden></div>
+    <div class="bar">
+      <select id="fCob"><option value="">Todos</option><option value="debe">Solo los que deben</option><option value="ok">Solo los que ya pagaron</option></select>
+      <select id="fCobNivel"><option value="">Todos los niveles</option></select>
+    </div>
+    <div class="lista" id="lCobranza"></div>
+  </section>
+
+  <section id="t-alumnos" hidden>
+    <div class="bar">
+      <input id="buscar" type="search" placeholder="Buscar alumno o tutor">
+      <select id="fNivel"><option value="">Todos los niveles</option></select>
+      <select id="fEstado"><option value="activo">Activos</option><option value="baja">Dados de baja</option><option value="">Todos</option></select>
+    </div>
+    <div class="bar"><button class="btn" id="nuevoAlumno">+ Agregar alumno</button><button class="btn ghost" id="exportar">Descargar lista (Excel)</button></div>
+    <div class="lista" id="lAlumnos"></div>
+  </section>
+
+  <section id="t-espera" hidden>
+    <p class="meta" style="margin:0 0 10px;color:var(--soft)">Registros de centaurosbmxrace.com/registro. Al tocar <b>Inscribir</b> el niño pasa a Alumnos con sus datos y la cuota de su nivel.</p>
+    <div class="lista" id="lEspera"></div>
+    <details id="dOtros"><summary id="sOtros"></summary><div class="lista" id="lOtros"></div></details>
+  </section>
+
+  <section id="t-pagos" hidden>
+    <div class="bar"><button class="btn" id="nuevoPago">+ Registrar pago</button></div>
+    <div class="lista" id="lPagos"></div>
+  </section>
+</div>
+
+<dialog id="dAlumno">
+  <form id="fAlumno" method="dialog" novalidate>
+    <h2 class="cond" id="dAlumnoT">Alumno</h2>
+    <input type="hidden" name="id">
+    <label>Nombre completo<input name="nombre" autocomplete="off" required></label>
+    <div class="two">
+      <label>Edad<input name="edad" type="number" inputmode="numeric" min="2" max="70"></label>
+      <label>Nivel<select name="nivel"></select></label>
+    </div>
+    <div class="two">
+      <label>Cuota mensual<input name="cuota" type="number" inputmode="numeric" min="0" step="50"></label>
+      <label>Fecha de alta<input name="alta" type="date"></label>
+    </div>
+    <div class="two">
+      <label>Tutor (nombre completo)<input name="tutor" autocomplete="off"></label>
+      <label>Parentesco<select name="parentesco"><option></option><option>Mamá</option><option>Papá</option><option>Tutor</option><option>Otro</option></select></label>
+    </div>
+    <div class="two">
+      <label>WhatsApp del tutor<input name="telefono" type="tel" inputmode="tel" placeholder="10 dígitos"></label>
+      <label>Correo <span>(opcional)</span><input name="correo" type="email"></label>
+    </div>
+    <label>Estado<select name="estado"><option value="activo">Activo</option><option value="baja">Dado de baja</option></select></label>
+    <label>Notas<textarea name="notas" placeholder="Hermanos, descuentos, horario, etc."></textarea></label>
+    <div id="histWrap" hidden><b style="font-size:14px">Pagos de este alumno</b><div class="hist" id="hist"></div></div>
+    <div class="err" id="errAlumno" hidden></div>
+    <div class="fila">
+      <button class="btn ghost" type="button" data-cerrar>Cancelar</button>
+      <button class="btn dark" type="button" id="pagoDesdeAlumno" hidden>Registrar pago</button>
+      <button class="btn" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dPago">
+  <form id="fPago" method="dialog" novalidate>
+    <h2 class="cond">Registrar pago</h2>
+    <label>Alumno<select name="alumno_id"></select></label>
+    <div class="two">
+      <label>Concepto<select name="concepto"><option>Mensualidad</option><option>Inscripción</option><option>Clase muestra</option><option>Otro</option></select></label>
+      <label id="lblMes">Mes que paga<select name="mes"></select></label>
+    </div>
+    <div class="two">
+      <label>Monto<input name="monto" type="number" inputmode="numeric" min="1" step="50"></label>
+      <label>Fecha del pago<input name="fecha" type="date"></label>
+    </div>
+    <div class="two">
+      <label>Forma de pago<select name="metodo"><option>Efectivo</option><option>Transferencia</option><option>Otro</option></select></label>
+      <label>Nota <span>(opcional)</span><input name="nota" autocomplete="off"></label>
+    </div>
+    <div class="err" id="errPago" hidden></div>
+    <div class="fila">
+      <button class="btn ghost" type="button" data-cerrar>Cancelar</button>
+      <button class="btn" type="submit">Guardar pago</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const INICIO = "2027-01"; // primer mes de mensualidades
+const NIVELES = ["Semillero","Nivel 1","Nivel 2","Por evaluar"];
+const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dinero = (n) => "$" + Number(n || 0).toLocaleString("es-MX");
+const hoy = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const mesNombre = (m) => MESES[+m.slice(5) - 1] + " " + m.slice(0, 4);
+const mesCorto = (m) => MESES[+m.slice(5) - 1].slice(0, 3) + " " + m.slice(2, 4);
+const sumarMes = (m, n) => { let y = +m.slice(0, 4), mm = +m.slice(5) - 1 + n; y += Math.floor(mm / 12); mm = ((mm % 12) + 12) % 12; return y + "-" + String(mm + 1).padStart(2, "0"); };
+const cuotaDe = (n) => (n === "Semillero" ? 1200 : 1000);
+const primerNombre = (s) => String(s || "").trim().split(/\s+/)[0] || "";
+const wa = (tel, msg) => "https://wa.me/52" + String(tel || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
+const nivelTag = (n) => `<span class="nivel ${esc(String(n).split(" ")[0])}">${esc(n)}</span>`;
+
+let D = { alumnos: [], pagos: [], registros: [] };
+let mes = hoy().slice(0, 7);
+let tab = "cobranza";
+
+function toast(t) { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.append(el); setTimeout(() => el.remove(), 2600); }
+
+async function api(ruta, datos) {
+  const op = datos ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(datos) } : {};
+  const r = await fetch("/api/admin" + ruta, { ...op, redirect: "manual", credentials: "same-origin" });
+  if (r.type === "opaqueredirect" || r.status === 401 || r.status === 403) { location.href = "/admin"; throw new Error("Sin sesión"); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw Object.assign(new Error(j.error || (j.errores || []).join(" ") || "No se pudo guardar."), { errores: j.errores || [j.error || "No se pudo guardar."] });
+  return j;
+}
+
+async function cargar() {
+  try {
+    const j = await api("/datos");
+    D = j; $("yo").textContent = j.yo;
+    $("cargando").hidden = true;
+    pintar();
+  } catch (e) { $("cargando").textContent = "No pudimos cargar los datos: " + e.message; }
+}
+
+// ---------- Cálculos ----------
+function pagadoMes(alumnoId, m) {
+  return D.pagos.filter((p) => p.alumno_id === alumnoId && p.concepto === "Mensualidad" && p.mes === m).reduce((s, p) => s + p.monto, 0);
+}
+function arranque(a) { const alta = (a.alta || a.creado || "").slice(0, 7); return alta > INICIO ? alta : INICIO; }
+function estadoMes(a, m) {
+  if (m < arranque(a)) return { tipo: "na", falta: 0 };
+  const pagado = pagadoMes(a.id, m), falta = Math.max(0, a.cuota - pagado);
+  return { tipo: falta === 0 ? "ok" : pagado > 0 ? "parcial" : "debe", pagado, falta };
+}
+function atraso(a, hasta) { // meses anteriores al seleccionado con saldo
+  let meses = 0, total = 0;
+  for (let m = arranque(a); m < hasta; m = sumarMes(m, 1)) { const e = estadoMes(a, m); if (e.falta > 0) { meses++; total += e.falta; } }
+  return { meses, total };
+}
+const activos = () => D.alumnos.filter((a) => a.estado === "activo");
+
+// ---------- Pintar ----------
+function pintar() {
+  $("mesTxt").textContent = mesNombre(mes);
+  const act = activos();
+  const espera = D.registros.filter((r) => r.estado === "espera" || r.estado === "contactado");
+  const cobradoMes = D.pagos.filter((p) => (p.fecha || "").slice(0, 7) === mes).reduce((s, p) => s + p.monto, 0);
+  let falta = 0, nDeben = 0;
+  act.forEach((a) => { const d = estadoMes(a, mes).falta + atraso(a, mes).total; if (d > 0) { falta += d; nDeben++; } });
+  $("kActivos").textContent = act.length;
+  $("kCobrado").textContent = dinero(cobradoMes);
+  $("kFalta").textContent = dinero(falta);
+  $("kFaltaTxt").textContent = nDeben ? `Falta por cobrar (${nDeben})` : "Falta por cobrar";
+  $("kEspera").textContent = espera.length;
+  $("nEspera").textContent = espera.filter((r) => r.estado === "espera").length;
+  $("nEspera").hidden = !espera.some((r) => r.estado === "espera");
+  document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  ["cobranza", "alumnos", "espera", "pagos"].forEach((t) => ($("t-" + t).hidden = t !== tab));
+  ({ cobranza: pCobranza, alumnos: pAlumnos, espera: pEspera, pagos: pPagos })[tab]();
+}
+
+function pCobranza() {
+  const aviso = $("avisoInicio");
+  aviso.hidden = mes >= INICIO;
+  if (mes < INICIO) aviso.innerHTML = `Las mensualidades empiezan en ${mesNombre(INICIO)}. <a href="#" id="irInicio">Ver ${mesNombre(INICIO)} ›</a>`;
+  const f = $("fCob").value, fn = $("fCobNivel").value;
+  let filas = activos().filter((a) => !fn || a.nivel === fn).map((a) => ({ a, e: estadoMes(a, mes), at: atraso(a, mes) }));
+  filas = filas.filter((x) => x.e.tipo !== "na");
+  if (f === "debe") filas = filas.filter((x) => x.e.falta > 0 || x.at.total > 0);
+  if (f === "ok") filas = filas.filter((x) => x.e.tipo === "ok" && !x.at.total);
+  const orden = { debe: 0, parcial: 1, ok: 2 };
+  filas.sort((x, y) => (y.at.total > 0) - (x.at.total > 0) || orden[x.e.tipo] - orden[y.e.tipo] || x.a.nombre.localeCompare(y.a.nombre));
+  if (!filas.length) { $("lCobranza").innerHTML = `<div class="vacio">${activos().length ? (mes < INICIO ? "Todavía no hay mensualidades este mes." : "Nadie en este filtro.") : "Aún no hay alumnos. Agrégalos en la pestaña Alumnos o inscríbelos desde la Lista de espera."}</div>`; return; }
+  $("lCobranza").innerHTML = filas.map(({ a, e, at }) => {
+    const pill = e.tipo === "ok" ? `<span class="pill ok">Pagado</span>` : e.tipo === "parcial" ? `<span class="pill parcial">Debe ${dinero(e.falta)}</span>` : `<span class="pill debe">Debe ${dinero(e.falta)}</span>`;
+    const atr = at.total ? `<br><span class="pill debe" style="margin-top:4px">+ ${at.meses} ${at.meses === 1 ? "mes" : "meses"} atrás: ${dinero(at.total)}</span>` : "";
+    const deuda = e.falta + at.total;
+    const msg = `Hola ${primerNombre(a.tutor)}, te saludamos de Centauros BMX Race. Te recordamos la mensualidad de ${MESES[+mes.slice(5) - 1].toLowerCase()} de ${primerNombre(a.nombre)}` + (at.total ? ` (y ${at.meses === 1 ? "un mes" : at.meses + " meses"} pendiente${at.meses === 1 ? "" : "s"}); en total ${dinero(deuda)}.` : `: ${dinero(e.falta)}.`) + ` ¡Gracias!`;
+    return `<div class="item"><div><h3>${esc(a.nombre)} ${nivelTag(a.nivel)}</h3><div class="meta">${esc(a.tutor || "Sin tutor")} · cuota ${dinero(a.cuota)}${e.pagado ? " · pagado " + dinero(e.pagado) : ""}</div></div><div style="text-align:right">${pill}${atr}</div>
+      ${deuda > 0 ? `<div class="acc"><button class="btn sm" data-pagar="${a.id}" data-monto="${e.falta || at.total}">Registrar pago</button>${a.telefono ? `<a class="btn sm wa" target="_blank" rel="noopener" href="${esc(wa(a.telefono, msg))}">Recordar por WhatsApp</a>` : ""}</div>` : ""}</div>`;
+  }).join("");
+}
+
+function pAlumnos() {
+  const q = $("buscar").value.trim().toLowerCase(), fn = $("fNivel").value, fe = $("fEstado").value;
+  const l = D.alumnos.filter((a) => (!fe || a.estado === fe) && (!fn || a.nivel === fn) && (!q || (a.nombre + " " + (a.tutor || "")).toLowerCase().includes(q)));
+  if (!l.length) { $("lAlumnos").innerHTML = `<div class="vacio">${D.alumnos.length ? "Nadie con ese filtro." : "Aún no hay alumnos. Toca “Agregar alumno” o inscríbelos desde la Lista de espera."}</div>`; return; }
+  const porNivel = NIVELES.map((n) => [n, l.filter((a) => a.nivel === n).length]).filter(([, c]) => c).map(([n, c]) => `${n}: ${c}`).join(" · ");
+  $("lAlumnos").innerHTML = `<div class="meta" style="color:var(--soft);font-size:14px">${l.length} alumno${l.length === 1 ? "" : "s"} · ${porNivel}</div>` + l.map((a) => {
+    const e = a.estado === "activo" && mes >= INICIO ? estadoMes(a, mes) : null;
+    const pill = a.estado === "baja" ? `<span class="pill gris">Baja</span>` : !e || e.tipo === "na" ? "" : e.tipo === "ok" ? `<span class="pill ok">Al corriente</span>` : `<span class="pill debe">Debe ${dinero(e.falta)}</span>`;
+    return `<div class="item clic" data-alumno="${a.id}"><div><h3>${esc(a.nombre)} ${nivelTag(a.nivel)}</h3><div class="meta">${a.edad ? a.edad + " años · " : ""}${esc(a.tutor || "Sin tutor")}${a.parentesco ? " (" + esc(a.parentesco.toLowerCase()) + ")" : ""}${a.telefono ? " · " + esc(a.telefono.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3")) : ""}</div></div><div>${pill}</div></div>`;
+  }).join("");
+}
+
+function pEspera() {
+  const vivos = D.registros.filter((r) => r.estado === "espera" || r.estado === "contactado");
+  const otros = D.registros.filter((r) => !(r.estado === "espera" || r.estado === "contactado"));
+  const tarjeta = (r, conAcc) => {
+    const msg = `Hola ${primerNombre(r.tutor)}, te escribimos de Centauros BMX Race por el registro de ${primerNombre(r.alumno)} en la lista de espera.`;
+    const est = r.estado === "contactado" ? `<span class="pill parcial">Contactado</span>` : r.estado === "inscrito" ? `<span class="pill ok">Inscrito</span>` : r.estado === "descartado" ? `<span class="pill gris">Descartado</span>` : `<span class="pill debe">Nuevo</span>`;
+    return `<div class="item"><div><h3>${esc(r.alumno)}</h3><div class="meta">${r.edad ? r.edad + " años · " : ""}${esc(r.nivel || "Nivel por evaluar")}${r.experiencia ? " · " + esc(r.experiencia) : ""}${r.equipo ? " · " + esc(r.equipo) : ""}</div><div class="meta">${esc(r.tutor)}${r.parentesco ? " (" + esc(r.parentesco.toLowerCase()) + ")" : ""} · ${esc(r.telefono)}${r.origen ? " · se enteró por " + esc(r.origen.toLowerCase()) : ""} · ${esc((r.creado || "").slice(0, 10))}</div>${r.comentarios ? `<div class="meta">“${esc(r.comentarios)}”</div>` : ""}</div><div>${est}</div>
+      ${conAcc ? `<div class="acc"><button class="btn sm" data-inscribir="${r.id}">Inscribir</button><a class="btn sm wa" target="_blank" rel="noopener" href="${esc(wa(r.telefono, msg))}" data-contactar="${r.id}">WhatsApp</a>${r.estado !== "contactado" ? `<button class="btn sm ghost" data-reg="${r.id}" data-estado="contactado">Ya lo contacté</button>` : ""}<button class="btn sm ghost" data-reg="${r.id}" data-estado="descartado">Descartar</button></div>` : r.estado === "descartado" ? `<div class="acc"><button class="btn sm ghost" data-reg="${r.id}" data-estado="espera">Regresar a la lista</button></div>` : ""}</div>`;
+  };
+  $("lEspera").innerHTML = vivos.length ? vivos.map((r) => tarjeta(r, true)).join("") : `<div class="vacio">No hay nadie en lista de espera por ahora.</div>`;
+  $("dOtros").hidden = !otros.length;
+  $("sOtros").textContent = `Inscritos y descartados (${otros.length})`;
+  $("lOtros").innerHTML = otros.map((r) => tarjeta(r, false)).join("");
+}
+
+function pPagos() {
+  const l = D.pagos.filter((p) => (p.fecha || "").slice(0, 7) === mes);
+  const nombre = (id) => (D.alumnos.find((a) => a.id === id) || {}).nombre || "Alumno borrado";
+  if (!l.length) { $("lPagos").innerHTML = `<div class="vacio">No hay pagos registrados en ${mesNombre(mes).toLowerCase()}.</div>`; return; }
+  const porMetodo = {}; l.forEach((p) => (porMetodo[p.metodo || "Otro"] = (porMetodo[p.metodo || "Otro"] || 0) + p.monto));
+  $("lPagos").innerHTML = l.map((p) => `<div class="item"><div><h3>${esc(nombre(p.alumno_id))}</h3><div class="meta">${esc(p.concepto)}${p.concepto === "Mensualidad" && p.mes ? " de " + esc(mesNombre(p.mes).toLowerCase()) : ""} · ${esc(p.fecha)} · ${esc(p.metodo || "")}${p.nota ? " · " + esc(p.nota) : ""}</div><div class="meta" style="font-size:12px">Registró: ${esc(p.registro_por || "")}</div></div><div style="text-align:right"><b>${dinero(p.monto)}</b><br><button class="btn sm ghost" style="margin-top:4px" data-borrar="${p.id}">Borrar</button></div></div>`).join("")
+    + `<div class="total"><span>Total ${mesNombre(mes).toLowerCase()} <span style="font-weight:400;color:var(--soft)">(${Object.entries(porMetodo).map(([k, v]) => k.toLowerCase() + " " + dinero(v)).join(" · ")})</span></span><span>${dinero(l.reduce((s, p) => s + p.monto, 0))}</span></div>`;
+}
+
+// ---------- Diálogos ----------
+function opciones(sel, vals, actual) { sel.innerHTML = vals.map((v) => `<option${v === actual ? " selected" : ""}>${esc(v)}</option>`).join(""); }
+function cerrarCon(d) { d.querySelectorAll("[data-cerrar]").forEach((b) => (b.onclick = () => d.close())); }
+cerrarCon($("dAlumno")); cerrarCon($("dPago"));
+
+function abrirAlumno(a) {
+  const f = $("fAlumno"); f.reset(); $("errAlumno").hidden = true;
+  opciones(f.elements.nivel, NIVELES, a?.nivel || "Por evaluar");
+  $("dAlumnoT").textContent = a ? "Editar alumno" : "Agregar alumno";
+  const v = a || { cuota: 1000, alta: hoy(), estado: "activo" };
+  ["id", "nombre", "edad", "cuota", "alta", "tutor", "parentesco", "telefono", "correo", "estado", "notas"].forEach((k) => (f.elements[k].value = v[k] ?? ""));
+  const pagos = a ? D.pagos.filter((p) => p.alumno_id === a.id) : [];
+  $("histWrap").hidden = !pagos.length;
+  $("hist").innerHTML = pagos.map((p) => `<div><span>${esc(p.fecha)} · ${esc(p.concepto)}${p.concepto === "Mensualidad" && p.mes ? " " + esc(mesCorto(p.mes)) : ""}</span><b>${dinero(p.monto)}</b></div>`).join("");
+  $("pagoDesdeAlumno").hidden = !a;
+  $("pagoDesdeAlumno").onclick = () => { $("dAlumno").close(); abrirPago(a.id); };
+  $("dAlumno").showModal();
+}
+$("fAlumno").elements.nivel.addEventListener("change", (e) => { const f = $("fAlumno"); if (!f.elements.id.value) f.elements.cuota.value = cuotaDe(e.target.value); });
+$("fAlumno").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector("[type=submit]"); btn.disabled = true;
+  try { await api("/alumno", Object.fromEntries(new FormData(f))); $("dAlumno").close(); toast("Alumno guardado"); await cargar(); }
+  catch (er) { $("errAlumno").innerHTML = er.errores.map(esc).join("<br>"); $("errAlumno").hidden = false; }
+  finally { btn.disabled = false; }
+});
+
+function abrirPago(alumnoId, monto) {
+  const f = $("fPago"); f.reset(); $("errPago").hidden = true;
+  const l = activos().length ? activos() : D.alumnos;
+  if (!l.length) return toast("Primero agrega un alumno");
+  f.elements.alumno_id.innerHTML = `<option value="">Elige al alumno</option>` + l.map((a) => `<option value="${a.id}">${esc(a.nombre)}</option>`).join("");
+  const m0 = mes < INICIO ? INICIO : mes;
+  const meses = []; for (let i = -3; i <= 3; i++) meses.push(sumarMes(m0, i));
+  f.elements.mes.innerHTML = meses.map((m) => `<option value="${m}"${m === m0 ? " selected" : ""}>${mesNombre(m)}</option>`).join("");
+  f.elements.fecha.value = hoy();
+  if (alumnoId) {
+    f.elements.alumno_id.value = alumnoId;
+    const a = D.alumnos.find((x) => x.id === +alumnoId);
+    // si hay meses atrasados, sugerir el más viejo pendiente
+    if (a && mes >= INICIO) { for (let m = arranque(a); m <= mes; m = sumarMes(m, 1)) if (estadoMes(a, m).falta > 0) { if (![...f.elements.mes.options].some((o) => o.value === m)) f.elements.mes.insertAdjacentHTML("afterbegin", `<option value="${m}">${mesNombre(m)}</option>`); f.elements.mes.value = m; break; } }
+    f.elements.monto.value = monto || (a ? estadoMes(a, f.elements.mes.value).falta || a.cuota : "");
+  }
+  $("lblMes").hidden = false;
+  $("dPago").showModal();
+}
+$("fPago").elements.concepto.addEventListener("change", (e) => ($("lblMes").hidden = e.target.value !== "Mensualidad"));
+$("fPago").elements.alumno_id.addEventListener("change", (e) => { const f = $("fPago"), a = D.alumnos.find((x) => x.id === +e.target.value); if (a && f.elements.concepto.value === "Mensualidad") f.elements.monto.value = estadoMes(a, f.elements.mes.value).falta || a.cuota; });
+$("fPago").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector("[type=submit]"); btn.disabled = true;
+  try { await api("/pago", Object.fromEntries(new FormData(f))); $("dPago").close(); toast("Pago guardado"); await cargar(); }
+  catch (er) { $("errPago").innerHTML = er.errores.map(esc).join("<br>"); $("errPago").hidden = false; }
+  finally { btn.disabled = false; }
+});
+
+// ---------- Eventos ----------
+document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { tab = b.dataset.tab; pintar(); }));
+$("mesAnt").onclick = () => { mes = sumarMes(mes, -1); pintar(); };
+$("mesSig").onclick = () => { mes = sumarMes(mes, 1); pintar(); };
+["fCob", "fCobNivel", "buscar", "fNivel", "fEstado"].forEach((id) => $(id).addEventListener("input", pintar));
+["fCobNivel", "fNivel"].forEach((id) => $(id).insertAdjacentHTML("beforeend", NIVELES.map((n) => `<option>${n}</option>`).join("")));
+$("nuevoAlumno").onclick = () => abrirAlumno(null);
+$("nuevoPago").onclick = () => abrirPago();
+
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-pagar],[data-alumno],[data-inscribir],[data-reg],[data-borrar],[data-contactar],#irInicio");
+  if (!t) return;
+  if (t.id === "irInicio") { e.preventDefault(); mes = INICIO; return pintar(); }
+  if (t.dataset.pagar) return abrirPago(t.dataset.pagar, +t.dataset.monto);
+  if (t.dataset.alumno) return abrirAlumno(D.alumnos.find((a) => a.id === +t.dataset.alumno));
+  try {
+    if (t.dataset.contactar) { const r = D.registros.find((x) => x.id === +t.dataset.contactar); if (r && r.estado === "espera") { await api("/registro/estado", { id: r.id, estado: "contactado" }); r.estado = "contactado"; pintar(); } return; }
+    if (t.dataset.inscribir) {
+      const r = D.registros.find((x) => x.id === +t.dataset.inscribir);
+      if (!confirm(`¿Inscribir a ${r.alumno}? Pasa a Alumnos como activo.`)) return;
+      await api("/inscribir", { registro_id: r.id }); toast(primerNombre(r.alumno) + " ya es alumno"); return cargar();
+    }
+    if (t.dataset.reg) { await api("/registro/estado", { id: +t.dataset.reg, estado: t.dataset.estado }); return cargar(); }
+    if (t.dataset.borrar) { if (!confirm("¿Borrar este pago? No se puede deshacer.")) return; await api("/pago/borrar", { id: +t.dataset.borrar }); toast("Pago borrado"); return cargar(); }
+  } catch (er) { toast(er.message); }
+});
+
+// Descarga en CSV (abre en Excel y Google Sheets)
+$("exportar").onclick = () => {
+  const cols = [["nombre", "Alumno"], ["edad", "Edad"], ["nivel", "Nivel"], ["estado", "Estado"], ["cuota", "Cuota"], ["alta", "Alta"], ["tutor", "Tutor"], ["parentesco", "Parentesco"], ["telefono", "WhatsApp"], ["correo", "Correo"], ["notas", "Notas"]];
+  const celda = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const filas = [cols.map((c) => c[1]).concat(["Pagado " + mesNombre(mes), "Debe " + mesNombre(mes)])].concat(
+    D.alumnos.map((a) => { const e = estadoMes(a, mes); return cols.map((c) => a[c[0]]).concat([e.pagado || 0, e.falta || 0]); }));
+  const blob = new Blob(["﻿" + filas.map((f) => f.map(celda).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "centauros-alumnos-" + mes + ".csv" });
+  document.body.append(link); link.click(); link.remove();
+};
+
+cargar();
+</script>
+</body>
+</html>
