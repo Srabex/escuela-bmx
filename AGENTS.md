@@ -11,6 +11,11 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 - Redes apartadas (28 nov 2026): Instagram y Facebook "Centauros BMX Race" con perfil y portada (`diseno/redes/`). No se publica nada hasta el 15 dic 2026.
 - Plan: inscripciones abren 15 dic 2026 (liga de inscripción con lista de espera + panel admin de alumnos, tutores, nivel y pagos); clases arrancan en enero 2027.
 
+## Lista de espera (28 nov 2026)
+
+- Página `/registro` (`public/registro.html`): alumno (nombre completo, edad, nivel, experiencia, bici y casco) y tutor (nombre completo, parentesco, WhatsApp, correo opcional, cómo se enteró, comentarios) + casilla de aviso de datos. Guarda en D1 `centaurosbmx` (ID eef98d17-339a-4c97-a0d2-0cfbc5d32e59), tabla `registros` (se crea sola; `estado` = 'espera'). Worker `worker/index.js` (`/api/registro`, redirige www → raíz). Botón en `#inscripcion` de la portada.
+- Ver registros por ahora: D1 → `centaurosbmx` → Console: `SELECT * FROM registros ORDER BY id DESC`. Esta tabla es la base del panel de alumnos y pagos.
+
 ## Marca (25 nov 2026, propuesta en revisión)
 
 - Nombre: **Centauros BMX Race** (por Villa, "el Centauro del Norte", y porque corredor y bici van como uno solo). Falta revisar IMPI, dominio y redes.

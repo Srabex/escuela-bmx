@@ -8,6 +8,6 @@
     "run_worker_first": true
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "centauros", "database_id": "PEGAR_ID_AQUI" }
+    { "binding": "DB", "database_name": "centaurosbmx", "database_id": "eef98d17-339a-4c97-a0d2-0cfbc5d32e59" }
   ]
 }
