@@ -69,3 +69,15 @@ d = Image.open('/tmp/diario.png').convert('RGB'); px = d.getpixel((1100, 650))
 from PIL import ImageDraw
 ImageDraw.Draw(d).rectangle([458, 513, 1376, 768], fill=px)
 d.save('diario.png')
+# casco: la C de Gemini → símbolo real
+fix('diario.png', 'diario.png', [((243, 151, 299, 193), 'simbolo-1-mexico.png', 84, (262, 170))])
+fix('termo-taza-gemini.png', 'termo-taza.png', [
+    ((286, 380, 500, 494), '1-mexico-transparente.png', 196, (392, 438)),
+    ((786, 420, 1060, 552), 'una-tinta-blanco-transparente.png', 258, (922, 486)),
+])
+# termo y taza en el hueco de la lámina de uso diario
+d = Image.open('diario.png').convert('RGB')
+t = Image.open('termo-taza.png').convert('RGB').crop((200, 40, 1250, 720))
+h = 238; t = t.resize((round(t.width * h / t.height), h), Image.LANCZOS)
+cx = 458 + (1376 - 458) // 2
+d.paste(t, (cx - t.width // 2, 520)); d.save('diario.png')
