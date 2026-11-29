@@ -50,3 +50,22 @@ fix('merch-ninas-gemini.png', 'merch-ninas.png', [
     (None, 'simbolo-1-mexico.png', 58, (690, 366)),
     (None, 'simbolo-1-mexico.png', 72, (1120, 595)),
 ], borrar=[(612, 548, 848, 678)])
+
+# 29 nov 2026 · tanda versión México (jerseys, uso diario)
+fix('jerseys-gemini.png', '/tmp/jerseys.png', [
+    ((150, 200, 340, 242), '1-mexico-transparente.png', 200, (247, 222)),
+    ((930, 200, 1120, 242), '1-mexico-claro-transparente.png', 200, (1027, 222)),
+])
+Image.open('/tmp/jerseys.png').crop((0, 88, 1646, 640)).save('jerseys.png')
+fix('diario-gemini.png', '/tmp/diario.png', [
+    ((582, 58, 654, 98), '1-mexico-claro-transparente.png', 66, (617, 78)),
+    ((1070, 96, 1205, 158), '1-mexico-transparente.png', 122, (1138, 128)),
+    ((170, 355, 300, 415), '1-mexico-claro-transparente.png', 124, (235, 386)),
+    ((625, 400, 750, 458), '1-mexico-transparente.png', 114, (688, 430)),
+    ((1090, 398, 1190, 444), '1-mexico-transparente.png', 90, (1140, 422)),
+    ((78, 575, 385, 700), '1-mexico-transparente.png', 290, (232, 640)),
+])
+d = Image.open('/tmp/diario.png').convert('RGB'); px = d.getpixel((1100, 650))
+from PIL import ImageDraw
+ImageDraw.Draw(d).rectangle([458, 513, 1376, 768], fill=px)
+d.save('diario.png')
