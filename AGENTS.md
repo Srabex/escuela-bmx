@@ -31,6 +31,12 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 - Página alineada al manual (25 nov 2026): fondo blanco hueso #F6F4EF, logo una tinta blanco en el pie, OG `public/og.jpg` (fuente `diseno/og.html`, mascota; cambiar por foto real cuando haya), `site.webmanifest`, `favicon.ico`.
 - Documentos con la marca en `diseno/documentos/` (propuesta de pago para Fabián, HTML → PDF con Playwright).
 
+### Logo nuevo (29 nov 2026, en votación)
+
+- Los socios pidieron logo nuevo. Descartados: corredor actual con rayas, escudo con C y crin (no les gustó la "colita"), escudos y engranes de Gemini. **Base elegida por Jorge y Héctor:** C angular con rayas de velocidad + "CENTAUROS" itálica ancha + "BMX RACE" entre líneas (imagen de Gemini `diseno/marca/logo-final/base.png`).
+- Vectorizado por Claude (`trazar.py` → `trazos.json`; `generar.py` → `svg/`; `render.py` → `png/`). Piezas: C, rayas, nombre, BMX RACE, líneas. Variantes: 1 México (rayas verde/blanco/rojo), 2 marca (rojo/tierra + plata), 3 negro-plata-rojo; cada una en oscuro, claro y transparente, más ícono (C con rayas) y una tinta blanco/negro. Lámina para votar: `opciones-color.jpg`.
+- **No tocar página, favicon, redes ni manual hasta que elijan color.** Después: cambiar todo de un jalón y pedir a Edder revisión fina del vector para bordado.
+
 ## Datos confirmados
 
 - Sedes: pista **La Cantera** (Parque Extremo La Cantera) y **ciclopista de la Ciudad Deportiva**. Bowl: lugar pendiente.
