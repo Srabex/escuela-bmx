@@ -43,7 +43,7 @@ print(len(os.listdir('svg')))
 
 # ---- Piezas para la página y favicon (29 nov 2026: principal = 3-plata-rojo, edición México = 1) ----
 SIMB = '90 205 1140 300'
-for k in ['3-plata-rojo', '1-mexico', 'una-tinta-blanco', '3-plata-rojo-claro']:
+for k in ['3-plata-rojo', '1-mexico', 'una-tinta-blanco', '3-plata-rojo-claro', 'una-tinta-negro', '1-mexico-claro']:
     c, f = V[k]
     open(f'svg/simbolo-{k}.svg', 'w').write(svg(c, f, vista=SIMB, solo_icono=True, transparente=True))
 # C sola (sin rayas) para favicon chico
