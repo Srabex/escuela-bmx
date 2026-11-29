@@ -1,7 +1,13 @@
 {
   "name": "escuela-bmx",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "centauros", "database_id": "PEGAR_ID_AQUI" }
+  ]
 }

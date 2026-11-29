@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lista de espera · Centauros BMX Race</title>
+<meta name="description" content="Registra a tu hijo en la lista de espera de Centauros BMX Race. Arrancamos en enero en Chihuahua.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://centaurosbmxrace.com/registro">
+<meta property="og:title" content="Lista de espera · Centauros BMX Race">
+<meta property="og:description" content="Arrancamos en enero. Registra a tu hijo y te avisamos primero cuando abran inscripciones.">
+<meta property="og:image" content="https://centaurosbmxrace.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#151618">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--asf:#151618;--dirt:#C47A3E;--red:#E1251B;--bg:#F6F4EF;--ink:#151618;--soft:#5E5B55;--card:#fff;--line:#DAD5CB}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1;margin:0 0 .4em}
+h1{font-size:clamp(40px,9vw,72px)}h2{font-size:28px;margin-top:8px}
+p{margin:0 0 1em}
+header{background:var(--asf);color:#fff;padding:12px max(5vw,18px);display:flex;align-items:center;gap:10px}
+header a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:900 italic 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+header small{color:var(--dirt);font-size:15px}
+.hero{background:var(--asf);color:#F6F4EF;padding:28px max(5vw,18px) 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--dirt);clip-path:polygon(0 60%,100% 10%,100% 100%,0 100%)}
+.hero .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:20px}
+.hero img{width:clamp(110px,24vw,190px);flex:none}
+.hero p{color:#cfcac0;max-width:46ch}
+.tag{display:inline-block;background:var(--red);color:#fff;font:800 italic 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:7px 14px;transform:skewX(-10deg);margin-bottom:14px}
+main{max-width:760px;margin:-26px auto 60px;padding:0 max(4vw,14px);position:relative}
+form,.ok{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,4vw,32px);display:grid;gap:14px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}
+legend{font:900 italic 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:0;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+legend b{background:var(--asf);color:#fff;border-radius:8px 8px 3px 3px;padding:4px 8px 3px;font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label span{font-weight:400;color:var(--soft)}
+input,select,textarea{font:16px Barlow,sans-serif;min-height:50px;padding:10px 12px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}.check input{min-height:0;width:22px;height:22px;flex:none;margin-top:2px}
+hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border-radius:6px;font:800 italic 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;background:var(--red);color:#fff;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.wa{background:#1FAF55}
+.btn[disabled]{opacity:.6;cursor:wait}
+.err{background:#FDE8E6;color:#8A160F;border-radius:6px;padding:12px 14px;font-weight:600}
+.err ul{margin:0;padding-left:18px}
+.note{font-size:14px;color:var(--soft)}
+.trap{position:absolute;left:-9999px}
+.ok h2{font-size:38px}.ok .row{display:grid;gap:10px}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:0 18px 40px}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/img/casco.webp" alt="" width="36" height="36" style="border-radius:8px"> Centauros <small>BMX Race</small></a></header>
+
+<section class="hero">
+  <div class="in">
+    <img src="/img/centauro.webp" alt="" width="190" height="150">
+    <div>
+      <div class="tag">Arrancamos en enero</div>
+      <h1>Lista de espera</h1>
+      <p>Registra a tu hijo o hija y te avisamos primero por WhatsApp cuando abran las inscripciones. Registrarte no te compromete a pagar nada.</p>
+    </div>
+  </div>
+</section>
+
+<main>
+  <form id="f" novalidate>
+    <fieldset>
+      <legend><b>1</b> El alumno</legend>
+      <label>Nombre completo<input name="alumno" autocomplete="off" placeholder="Nombre y apellidos" required></label>
+      <div class="two">
+        <label>Edad<input name="edad" type="number" inputmode="numeric" min="2" max="70" placeholder="Años" required></label>
+        <label>Nivel que crees que le toca
+          <select name="nivel">
+            <option value="">No sé, que lo evalúe el entrenador</option>
+            <option>Semillero (3 a 6 años, bici de balance)</option>
+            <option>Nivel 1 (principiante e intermedio)</option>
+            <option>Nivel 2 (experto)</option>
+          </select></label>
+      </div>
+      <div class="two">
+        <label>¿Ya anda en bici?
+          <select name="experiencia"><option value="">Elige</option><option>Todavía no / bici de balance</option><option>Sí, ya pedalea</option><option>Ya ha corrido BMX</option><option>Ya compite</option></select></label>
+        <label>¿Tiene bici y casco?
+          <select name="equipo"><option value="">Elige</option><option>Sí, bici y casco</option><option>Solo bici</option><option>No tiene todavía</option></select></label>
+      </div>
+    </fieldset>
+    <hr>
+    <fieldset>
+      <legend><b>2</b> Papá, mamá o tutor</legend>
+      <label>Nombre completo<input name="tutor" autocomplete="name" placeholder="Nombre y apellidos" required></label>
+      <div class="two">
+        <label>Parentesco
+          <select name="parentesco"><option>Mamá</option><option>Papá</option><option>Tutor</option><option>Otro</option></select></label>
+        <label>WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos" required></label>
+      </div>
+      <label><div>Correo <span>(opcional)</span></div><input name="correo" type="email" autocomplete="email"></label>
+      <label>¿Cómo te enteraste?
+        <select name="origen"><option value="">Elige</option><option>Recomendación</option><option>En la pista</option><option>Instagram</option><option>Facebook</option><option>Otro</option></select></label>
+      <label><div>Comentarios <span>(opcional)</span></div><textarea name="comentarios" placeholder="Algo que debamos saber: horario que le acomoda, hermanos, etc."></textarea></label>
+    </fieldset>
+    <input class="trap" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="check"><input type="checkbox" name="acepto" required> Acepto que Centauros BMX Race guarde estos datos solo para contactarme sobre la escuela.</label>
+    <div class="err" id="err" hidden></div>
+    <button class="btn" id="b" type="submit">Quiero mi lugar</button>
+    <p class="note">No pedimos datos médicos aquí: eso lo vemos en persona al inscribir.</p>
+  </form>
+
+  <div class="ok" id="ok" hidden>
+    <div class="tag" style="justify-self:start">¡Listo!</div>
+    <h2 id="ok-t">Ya está en la lista</h2>
+    <p>Te avisamos por WhatsApp en cuanto abran las inscripciones. Si tienes dudas, escríbenos.</p>
+    <div class="row">
+      <button class="btn ghost" id="otro" type="button">Registrar a otro hijo</button>
+      <a class="btn wa" id="wa" href="#">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<footer>Centauros BMX Race · Chihuahua · <a href="mailto:hola@centaurosbmxrace.com">hola@centaurosbmxrace.com</a></footer>
+
+<script>
+const WA = "526142355166";
+const f = document.getElementById("f"), err = document.getElementById("err"), b = document.getElementById("b");
+const ok = document.getElementById("ok");
+function mostrarErrores(lista){ err.innerHTML = "<ul>" + lista.map(e => "<li>" + e.replace(/</g,"&lt;") + "</li>").join("") + "</ul>"; err.hidden = false; err.scrollIntoView({behavior:"smooth", block:"center"}); }
+f.addEventListener("submit", async (e) => {
+  e.preventDefault(); err.hidden = true;
+  const d = Object.fromEntries(new FormData(f));
+  const faltan = [];
+  if ((d.alumno||"").trim().split(/\s+/).length < 2) faltan.push("Escribe el nombre completo del alumno (nombre y apellido).");
+  if (!d.edad) faltan.push("Escribe la edad.");
+  if ((d.tutor||"").trim().split(/\s+/).length < 2) faltan.push("Escribe el nombre completo del papá, mamá o tutor.");
+  if ((d.telefono||"").replace(/\D/g,"").length < 10) faltan.push("El WhatsApp debe tener 10 dígitos.");
+  if (!d.acepto) faltan.push("Marca la casilla para aceptar que guardemos tus datos.");
+  if (faltan.length) return mostrarErrores(faltan);
+  b.disabled = true; b.textContent = "Guardando…";
+  try {
+    const r = await fetch("/api/registro", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify(d)});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) return mostrarErrores(j.errores || ["No pudimos guardar el registro. Intenta de nuevo."]);
+    const nombre = d.alumno.trim().split(/\s+/)[0];
+    document.getElementById("ok-t").textContent = nombre + " ya está en la lista";
+    document.getElementById("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola, vengo de centaurosbmxrace.com. Acabo de registrar a " + d.alumno.trim() + " en la lista de espera.");
+    f.hidden = true; ok.hidden = false; window.scrollTo({top:0, behavior:"smooth"});
+  } catch { mostrarErrores(["Sin conexión. Revisa tu internet e intenta de nuevo."]); }
+  finally { b.disabled = false; b.textContent = "Quiero mi lugar"; }
+});
+document.getElementById("otro").addEventListener("click", () => {
+  ["alumno","edad","nivel","experiencia","equipo","comentarios"].forEach(n => f.elements[n].value = "");
+  ok.hidden = true; f.hidden = false; f.elements.alumno.focus();
+});
+</script>
+</body>
+</html>
