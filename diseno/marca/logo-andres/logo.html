@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:S;src:url(saira-italic.ttf);font-style:italic;font-weight:100 900;font-stretch:50% 125%}
+html,body{margin:0}
+.lienzo{width:1600px;height:800px;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.logo{position:relative;display:flex;align-items:center;font-family:S;font-style:italic}
+.c{font-weight:900;font-stretch:125%;font-size:520px;line-height:.8;color:var(--c);letter-spacing:-.02em;margin-right:-120px;transform:translateY(-4px)}
+.txt{display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:1}
+.ent{-webkit-text-stroke:16px var(--bg);paint-order:stroke fill;font-weight:900;font-stretch:125%;font-size:150px;line-height:.86;color:var(--t);letter-spacing:-.01em}
+.bmx{-webkit-text-stroke:12px var(--bg);paint-order:stroke fill;display:flex;align-items:center;gap:26px;margin:18px 0 0 40px;font-weight:800;font-stretch:125%;font-size:62px;letter-spacing:.42em;color:var(--t);line-height:1}
+.bmx i{box-shadow:0 0 0 6px var(--bg);display:block;height:9px;width:170px;background:var(--l);transform:skewX(-20deg)}
+.bmx i.tri{background:linear-gradient(90deg,#006847 0 33.3%,#fff 33.3% 66.6%,#CE1126 66.6%);height:12px;box-shadow:0 0 0 2px var(--outline),0 0 0 8px var(--bg)}
+.bmx span{margin-right:-.42em}
+.icono{width:800px;height:800px;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.icono .c{margin:0;font-size:820px;transform:translate(-30px,40px)}
+.raya{position:absolute;left:150px;right:0;height:14px;bottom:-40px}
+</style></head><body></body>
+<script>
+const V={
+ bn:{bg:'#ffffff',c:'#151618',t:'#151618',l:'#151618',outline:'transparent'},
+ bnN:{bg:'#151618',c:'#ffffff',t:'#ffffff',l:'#ffffff',outline:'transparent'},
+ color:{bg:'#F6F4EF',c:'#E1251B',t:'#151618',l:'#E1251B',outline:'transparent'},
+ colorN:{bg:'#151618',c:'#E1251B',t:'#F6F4EF',l:'#E1251B',outline:'transparent'},
+ tri:{bg:'#F6F4EF',c:'#E1251B',t:'#151618',l:'#151618',outline:'#151618',tri:1},
+ triN:{bg:'#151618',c:'#E1251B',t:'#F6F4EF',l:'#fff',outline:'transparent',tri:1},
+};
+const p=new URLSearchParams(location.search), v=V[p.get('v')], ico=p.get('ico');
+for(const k in v) document.documentElement.style.setProperty('--'+k,v[k]);
+document.body.innerHTML = ico ? `<div class="icono"><div class="logo"><div class="c">C</div></div></div>` :
+ `<div class="lienzo"><div class="logo"><div class="c">C</div><div class="txt"><div class="ent">ENTAUROS</div><div class="bmx"><i class="${v.tri?'tri':''}"></i><span>BMX</span><i class="${v.tri?'tri':''}"></i></div></div></div></div>`;
+</script></html>
