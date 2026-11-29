@@ -5,7 +5,11 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 ## Estado (23 nov 2026)
 
 - Cascarón de landing en `public/index.html` (HTML/CSS/JS estático, sin compilación; modelo Luigi's Clean). Todo lo que falta está marcado con `<span class="pend">Pendiente</span>` y hay una lista de pendientes al final de la página. Banner de "Borrador interno" arriba y `noindex`: quitar ambos al publicar.
-- Publicado de prueba en el Worker `escuela-bmx`: https://escuela-bmx.srab17-6.workers.dev (build vacío, deploy `npx wrangler deploy`, producción en `main`). Sin dominio todavía.
+- Publicado en el Worker `escuela-bmx`: https://escuela-bmx.srab17-6.workers.dev (build vacío, deploy `npx wrangler deploy`, producción en `main`).
+- **Dominio: centaurosbmxrace.com** (comprado en Cloudflare, 28 nov 2026). Conectar como Custom domain del Worker (raíz y www). Canonical, og:url y og:image ya apuntan ahí.
+- Correo oficial: **hola@centaurosbmxrace.com** → Email Routing de Cloudflare a centaurosbmxrace@gmail.com (catch-all también al Gmail). Solo se publica hola@.
+- Redes apartadas (28 nov 2026): Instagram y Facebook "Centauros BMX Race" con perfil y portada (`diseno/redes/`). No se publica nada hasta el 15 dic 2026.
+- Plan: inscripciones abren 15 dic 2026 (liga de inscripción con lista de espera + panel admin de alumnos, tutores, nivel y pagos); clases arrancan en enero 2027.
 
 ## Marca (25 nov 2026, propuesta en revisión)
 
@@ -23,7 +27,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 - Entrenador principal: **Fabián** (corredor de BMX). Auxiliares sin nombre todavía (Carlos Luis Mateo no ha confirmado: no ponerlo).
 - Ya tienen sensores y ProGate.
 - Gimnasio, nutriólogo y psicólogo deportivo: ideas de Jorge, sin convenio todavía (marcados como pendiente).
-- WhatsApp de prueba: el de Sebas, 614 235 5166 (`WA` en el script). Mensajes empiezan "Hola, vengo de la página de Centauros BMX Race." Cambiar a "vengo de <dominio>" cuando haya dominio.
+- WhatsApp de prueba: el de Sebas, 614 235 5166 (`WA` en el script). Mensajes empiezan "Hola, vengo de la página de Centauros BMX Race." Ya cambiado a "Hola, vengo de centaurosbmxrace.com".
 
 ## Tono y mensaje
 
