@@ -6,7 +6,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 
 - Cascarón de landing en `public/index.html` (HTML/CSS/JS estático, sin compilación; modelo Luigi's Clean). Todo lo que falta está marcado con `<span class="pend">Pendiente</span>` y hay una lista de pendientes al final de la página. Banner de "Borrador interno" arriba y `noindex`: quitar ambos al publicar.
 - Publicado en el Worker `escuela-bmx`: https://escuela-bmx.srab17-6.workers.dev (build vacío, deploy `npx wrangler deploy`, producción en `main`).
-- **Dominio: centaurosbmxrace.com** (comprado en Cloudflare, 28 nov 2026). Conectar como Custom domain del Worker (raíz y www). Canonical, og:url y og:image ya apuntan ahí.
+- **Dominio: centaurosbmxrace.com** (comprado en Cloudflare, 28 nov 2026). Conectado como Custom domain del Worker (raíz y www, 28 nov 2026). Canonical, og:url y og:image ya apuntan ahí.
 - Correo oficial: **hola@centaurosbmxrace.com** → Email Routing de Cloudflare a centaurosbmxrace@gmail.com (catch-all también al Gmail). Solo se publica hola@.
 - Redes apartadas (28 nov 2026): Instagram y Facebook "Centauros BMX Race" con perfil y portada (`diseno/redes/`). No se publica nada hasta el 15 dic 2026.
 - Plan: inscripciones abren 15 dic 2026 (liga de inscripción con lista de espera + panel admin de alumnos, tutores, nivel y pagos); clases arrancan en enero 2027.
@@ -14,7 +14,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 ## Marca (25 nov 2026, propuesta en revisión)
 
 - Nombre: **Centauros BMX Race** (por Villa, "el Centauro del Norte", y porque corredor y bici van como uno solo). Falta revisar IMPI, dominio y redes.
-- **Logo oficial (25 nov 2026): corredor con rayas de velocidad** (la cola de caballo se quitó; las rayas son el guiño sutil al centauro). Original: `diseno/marca/logo-oficial-gemini.jpg`; sin fondo: `diseno/marca/logo-principal.png`. En la página: mascota `public/img/centauro.webp` e ícono/favicon = casco. Manual de identidad: https://claude.ai/artifact/VCkmgNmGMtMym56snYCsLp (Design System). Versiones a una tinta (negro/blanco), mascota calcomanía y casco en `diseno/marca/`; manual en PDF `diseno/marca/Centauros-BMX-Race-Manual-de-identidad.pdf` (fuente `manual.html`) con mockups de merch en `diseno/marca/aplicaciones/`. Pendiente vector de Edder.
+- **Logo oficial (25 nov 2026): corredor con rayas de velocidad** (la cola de caballo se quitó; las rayas son el guiño sutil al centauro). Original: `diseno/marca/logo-oficial-gemini.jpg`; sin fondo: `diseno/marca/logo-principal.png`. En la página: mascota `public/img/centauro.webp` e ícono/favicon = casco. Manual de identidad: https://claude.ai/artifact/VCkmgNmGMtMym56snYCsLp (Design System). Versiones a una tinta (negro/blanco), mascota calcomanía y casco en `diseno/marca/`; manual en PDF `diseno/marca/Centauros-BMX-Race-Manual-de-identidad.pdf` (fuente `manual.html`) con mockups de merch en `diseno/marca/aplicaciones/`. Pendiente vector de Edder. Idea de rayas en forma de cola (28 nov 2026) en pausa: se queda el logo actual; boceto en `diseno/marca/boceto-cola/`.
 - Página alineada al manual (25 nov 2026): fondo blanco hueso #F6F4EF, logo una tinta blanco en el pie, OG `public/og.jpg` (fuente `diseno/og.html`, mascota; cambiar por foto real cuando haya), `site.webmanifest`, `favicon.ico`.
 - Documentos con la marca en `diseno/documentos/` (propuesta de pago para Fabián, HTML → PDF con Playwright).
 
