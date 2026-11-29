@@ -14,7 +14,7 @@ const stmt = (q, args = []) => ({
   async first() { return sql.prepare(q).get(...args) ?? null; },
 });
 const DB = { prepare: (q) => stmt(q), batch: (l) => Promise.all(l.map((s) => s.all())) };
-const tipos = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };
+const tipos = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
 const ASSETS = { async fetch(req) {
   let p = new URL(req.url).pathname; if (p === "/") p = "/index.html"; else if (!extname(p)) p += ".html";
   try { return new Response(await readFile(join("public", p)), { headers: { "content-type": tipos[extname(p)] || "application/octet-stream" } }); }

@@ -40,3 +40,13 @@ for k in ['1-mexico', '2-marca', '3-plata-rojo', 'una-tinta-blanco']:
     c, f = V[k]
     open(f'svg/icono-{k}.svg', 'w').write(svg(c, f, vista=ICON, solo_icono=True))
 print(len(os.listdir('svg')))
+
+# ---- Piezas para la página y favicon (29 nov 2026: principal = 3-plata-rojo, edición México = 1) ----
+SIMB = '90 205 1140 300'
+for k in ['3-plata-rojo', '1-mexico', 'una-tinta-blanco', '3-plata-rojo-claro']:
+    c, f = V[k]
+    open(f'svg/simbolo-{k}.svg', 'w').write(svg(c, f, vista=SIMB, solo_icono=True, transparente=True))
+# C sola (sin rayas) para favicon chico
+c, f = V['3-plata-rojo']
+s = svg(dict(c, rayas=NEG), f, vista='470 -12 760 760', solo_icono=True)
+open('svg/c-sola.svg', 'w').write(s)
