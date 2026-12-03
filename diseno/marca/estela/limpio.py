@@ -1,0 +1,46 @@
+import cv2,numpy as np
+im=cv2.imread('ref-gemini-2.png')[:,:,::-1].astype(float)
+R,G,B=im[...,0],im[...,1],im[...,2]
+H,W=R.shape
+yy,xx=np.mgrid[0:H,0:W]
+wheels=[(332,728,112),(770,722,112)]
+ann=np.zeros((H,W),bool)
+for cx,cy,r in wheels:
+    d=np.hypot(xx-cx,yy-cy); ann|=(d>r-38)&(d<r+15)
+layers={
+ 'white':(np.minimum(np.minimum(R,G),B)>150)&~ann,
+ 'red':(R>140)&(G<100)&(B<100),
+ 'green':(G>100)&(R<90),
+}
+S=3
+MINA=420; HOLE=140
+def trace(m):
+    m=m.astype(np.float32)
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))
+    m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))
+    n,lab,st,_=cv2.connectedComponentsWithStats((m>0).astype(np.uint8))
+    keep=np.zeros_like(m)
+    for i in range(1,n):
+        if st[i,4]>=MINA: keep[lab==i]=1
+    inv=(keep==0).astype(np.uint8); n2,lab2,st2,_=cv2.connectedComponentsWithStats(inv)
+    for i in range(1,n2):
+        if st2[i,4]<HOLE: keep[lab2==i]=1
+    m=keep.astype(np.float32)
+    big=cv2.resize(m,(W*S,H*S),interpolation=cv2.INTER_CUBIC)
+    big=cv2.GaussianBlur(big,(0,0),4.0)
+    b=(big>0.5).astype(np.uint8)
+    cs,_=cv2.findContours(b,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
+    out=[]
+    for c in cs:
+        if cv2.contourArea(c)<MINA*S*S*0.5: continue
+        c=cv2.approxPolyDP(c,1.2,True).reshape(-1,2)/S
+        if len(c)<3: continue
+        n=len(c); s=''
+        mid=lambda i:(c[i%n]+c[(i+1)%n])/2
+        p0=mid(0); s+=f'M{p0[0]:.1f} {p0[1]:.1f}'
+        for i in range(1,n+1):
+            q=c[i%n]; m2=mid(i); s+=f'Q{q[0]:.1f} {q[1]:.1f} {m2[0]:.1f} {m2[1]:.1f}'
+        out.append(s+'Z')
+    return ''.join(out)
+import json
+json.dump({k:trace(v) for k,v in layers.items()},open('capas-limpio.json','w'))
