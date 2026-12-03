@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<rect width="400" height="400" fill="#FFFFFF"/>
+<defs><clipPath id="dome"><path d="M134 128 C134 46 266 46 266 128 C266 150 258 168 246 180 L222 210 Q200 222 178 210 L154 180 C142 168 134 150 134 128 Z"/></clipPath></defs>
+<path d="M124 206 L64 252 L96 300" fill="none" stroke="#151618" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M276 206 L336 252 L304 300" fill="none" stroke="#151618" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146 184 L254 184 C282 188 300 198 304 212 L262 346 L138 346 L96 212 C100 198 118 188 146 184 Z" fill="#151618" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="8"/>
+<path d="M64 297 L104 297 L140 314 L260 314 L296 297 L336 297" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 297 L104 297 L140 314 L260 314 L296 297 L336 297" fill="none" stroke="#151618" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="286" width="62" height="22" rx="11" fill="#00A859" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="5"/>
+<rect x="314" y="286" width="62" height="22" rx="11" fill="#E1251B" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="5"/>
+<circle cx="96" cy="297" r="21" fill="#151618" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="6"/>
+<circle cx="304" cy="297" r="21" fill="#151618" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="6"/>
+<path d="M134 128 C134 46 266 46 266 128 C266 150 258 168 246 180 L222 210 Q200 222 178 210 L154 180 C142 168 134 150 134 128 Z" fill="#151618" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="9"/>
+<g clip-path="url(#dome)"><rect x="181" y="40" width="12" height="60" fill="#00A859"/><rect x="193" y="40" width="14" height="60" fill="#151618"/><rect x="207" y="40" width="12" height="60" fill="#E1251B"/></g>
+<path d="M124 104 Q200 76 276 104 L270 116 Q200 94 130 116 Z" fill="#151618" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="6"/>
+<path d="M150 124 Q200 114 250 124 Q254 138 246 150 Q200 160 154 150 Q146 138 150 124 Z" fill="#FFFFFF"/>
+<path d="M190 176 L210 176 L206 190 L194 190 Z" fill="#FFFFFF"/>
+<path d="M136.0 298.8 Q200.0 283.2 264.0 298.8 L256.0 377.2 Q253.3 390.4 237.3 390.4 L162.7 390.4 Q146.7 390.4 144.0 377.2 Z" fill="#151618" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="8"/>
+<path d="M229.0 316.6 L227.0 314.6 L224.9 312.7 L222.7 311.1 L220.3 309.6 L217.8 308.3 L215.2 307.2 L212.5 306.3 L209.8 305.7 L207.0 305.2 L204.2 305.0 L201.4 305.0 L198.6 305.3 L195.8 305.7 L193.1 306.4 L190.5 307.3 L187.9 308.4 L185.4 309.8 L183.0 311.3 L180.8 313.0 L178.7 314.8 L176.7 316.9 L175.0 319.0 L173.4 321.3 L172.0 323.8 L170.8 326.3 L169.8 329.0 L169.0 331.7 L168.5 334.4 L168.1 337.2 L168.0 340.0 L168.1 342.8 L168.5 345.6 L169.0 348.3 L169.8 351.0 L170.8 353.7 L172.0 356.2 L173.4 358.7 L175.0 361.0 L176.7 363.1 L178.7 365.2 L180.8 367.0 L183.0 368.7 L185.4 370.2 L187.9 371.6 L190.5 372.7 L193.1 373.6 L195.8 374.3 L198.6 374.7 L201.4 375.0 L204.2 375.0 L207.0 374.8 L209.8 374.3 L212.5 373.7 L215.2 372.8 L217.8 371.7 L220.3 370.4 L222.7 368.9 L224.9 367.3 L227.0 365.4 L229.0 363.4 L217.1 352.7 L216.1 353.8 L214.9 354.8 L213.7 355.7 L212.4 356.5 L211.0 357.2 L209.6 357.8 L208.2 358.3 L206.7 358.6 L205.2 358.9 L203.7 359.0 L202.1 359.0 L200.6 358.9 L199.1 358.6 L197.6 358.2 L196.2 357.7 L194.8 357.1 L193.4 356.4 L192.2 355.6 L190.9 354.7 L189.8 353.7 L188.7 352.6 L187.8 351.4 L186.9 350.1 L186.2 348.8 L185.5 347.4 L185.0 346.0 L184.5 344.5 L184.2 343.0 L184.1 341.5 L184.0 340.0 L184.1 338.5 L184.2 337.0 L184.5 335.5 L185.0 334.0 L185.5 332.6 L186.2 331.2 L186.9 329.9 L187.8 328.6 L188.7 327.4 L189.8 326.3 L190.9 325.3 L192.2 324.4 L193.4 323.6 L194.8 322.9 L196.2 322.3 L197.6 321.8 L199.1 321.4 L200.6 321.1 L202.1 321.0 L203.7 321.0 L205.2 321.1 L206.7 321.4 L208.2 321.7 L209.6 322.2 L211.0 322.8 L212.4 323.5 L213.7 324.3 L214.9 325.2 L216.1 326.2 L217.1 327.3Z" fill="#FFFFFF" transform="translate(200 340) skewX(-12) translate(-200 -340)"/>
+</svg>
