@@ -39,6 +39,7 @@ E={ # fondo, colores capas, llantas, letra, sub, l1, l2
  'oro-rojo':(NEG,{'white':BLA,'red':ORO,'green':ROJ},BLA,BLA,ORO,ORO,ROJ),
  'oro-rojo-claro':(BLA,{'white':NEG,'red':ORO,'green':ROJ},NEG,NEG,ORO,ORO,ROJ),
  'dos-tintas':(NEG,{'white':BLA,'red':ORO,'green':ORO},BLA,BLA,ORO,ORO,ORO),
+ 'dos-tintas-claro':(BLA,{'white':NEG,'red':ORO,'green':ORO},NEG,NEG,ORO,ORO,ORO),
  'una-tinta-blanco':(NEG,{'white':BLA,'red':BLA,'green':BLA},BLA,BLA,BLA,BLA,BLA),
  'una-tinta-negro':(BLA,{'white':NEG,'red':NEG,'green':NEG},NEG,NEG,NEG,NEG,NEG),
  'una-tinta-oro':(NEG,{'white':ORO,'red':ORO,'green':ORO},ORO,ORO,ORO,ORO,ORO),
