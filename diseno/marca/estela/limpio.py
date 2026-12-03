@@ -14,7 +14,7 @@ layers={
 }
 S=3
 MINA=420; HOLE=140
-def trace(m):
+def trace(m,extra=None):
     m=m.astype(np.float32)
     m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))
     m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))
@@ -25,6 +25,7 @@ def trace(m):
     inv=(keep==0).astype(np.uint8); n2,lab2,st2,_=cv2.connectedComponentsWithStats(inv)
     for i in range(1,n2):
         if st2[i,4]<HOLE: keep[lab2==i]=1
+    if extra is not None: keep[extra]=1
     m=keep.astype(np.float32)
     big=cv2.resize(m,(W*S,H*S),interpolation=cv2.INTER_CUBIC)
     big=cv2.GaussianBlur(big,(0,0),4.0)
@@ -43,4 +44,6 @@ def trace(m):
         out.append(s+'Z')
     return ''.join(out)
 import json
-json.dump({k:trace(v) for k,v in layers.items()},open('capas-limpio.json','w'))
+casco=np.zeros((H,W),bool); casco[170:360,600:790]=True
+extra={'white':layers['white']&casco}
+json.dump({k:trace(v,extra.get(k)) for k,v in layers.items()},open('capas-limpio.json','w'))
