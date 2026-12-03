@@ -9,3 +9,9 @@
 - **Visor del casco:** el detalle que hace que se lea como corredor y no como silueta genérica.
 
 Archivos: `final/svg/` (vertical, horizontal, ícono; oro-rojo, dos-tintas, claro, una tinta). Generado con `limpio.py` + `final.py` a partir de `ref-gemini-2.png`.
+
+## v2 (3 dic 2026) — `v2/`
+- C de la placa diseñada propia (redonda-cuadrada, gruesa, inclinada -10°), reemplaza la de Gemini.
+- Estela/crin redibujada a mano: 6 mechones curvos (blanco, dorado, rojo) que salen de la espalda; se quitó la estela trazada de Gemini.
+- Letra: Anton (OFL, uso comercial libre) ensanchada 125% e inclinada; intermedia entre Anton y Archivo Black. Corte de rampa en la A.
+- Scripts: `limpio2.py` (traza + quita estela y C), `letras.py` (logotipo a curvas), `final2.py` (variantes).
