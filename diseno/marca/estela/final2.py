@@ -33,7 +33,7 @@ def body(col,wheel,bg):
     w=''.join(f'<circle cx="{x}" cy="{y}" r="{r-6}" fill="none" stroke="{wheel}" stroke-width="16"/>' for x,y,r in wheels)
     crin=''.join(f'<path d="{lock(*a[1:])}" fill="{col[a[0]]}"/>' for a in CRIN)
     capas=''.join(f'<path d="{P[k]}" fill="{col[k]}" fill-rule="evenodd"/>' for k in ('white','red','green'))
-    return crin+f'<path d="{P["sombra"]}" fill="{bg}" fill-rule="evenodd"/>'+w+capas+placa_c(bg)
+    return w+capas+placa_c(bg)
 def ico(b,x,y,w,h,vb='120 170 790 690'): return f'<svg viewBox="{vb}" x="{x}" y="{y}" width="{w}" height="{h}">{b}</svg>'
 E={ # fondo, colores capas, llantas, letra, sub, l1, l2
  'oro-rojo':(NEG,{'white':BLA,'red':ORO,'green':ROJ},BLA,BLA,ORO,ORO,ROJ),

@@ -47,7 +47,7 @@ import json
 casco=np.zeros((H,W),bool); casco[170:360,600:790]=True
 # quitar estela original
 cut=((xx<392)&(yy<545))|((yy<330)&(xx<455)&(yy>240))
-for k in layers: layers[k]=layers[k]&~cut
+#for k in layers: layers[k]=layers[k]&~cut
 # rellenar la C de la placa
 box=np.zeros((H,W),bool); box[420:515,675:750]=True
 pw=(layers['white']&box).astype(np.uint8)
