@@ -8,7 +8,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 - Publicado en el Worker `escuela-bmx`: https://escuela-bmx.srab17-6.workers.dev (build vacío, deploy `npx wrangler deploy`, producción en `main`).
 - **Dominio: centaurosbmxrace.com** (comprado en Cloudflare, 28 nov 2026). Conectado como Custom domain del Worker (raíz y www, 28 nov 2026). Canonical, og:url y og:image ya apuntan ahí.
 - Correo oficial: **hola@centaurosbmxrace.com** → Email Routing de Cloudflare a centaurosbmxrace@gmail.com (catch-all también al Gmail). Solo se publica hola@. **Envío (28 nov 2026):** Gmail "Enviar como" hola@ por SMTP de Resend. Google quita "Enviar como" con SMTP de terceros en enero 2027: revisar entonces (Google Workspace, app de correo o Cloudflare Email Sending, que ya tiene SMTP en `smtp.mx.cloudflare.net:465`, usuario `api_token`).
-- Redes apartadas (28 nov 2026): Instagram y Facebook "Centauros BMX Race" con perfil y portada (`diseno/redes/`). No se publica nada hasta el 15 dic 2026.
+- Redes: **Instagram @centaurosbmxrace** (https://www.instagram.com/centaurosbmxrace/) y **Facebook** https://www.facebook.com/centaurosbmxrace, ligadas en el pie de la página y en `sameAs` del JSON-LD `SportsActivityLocation` (3 dic 2026). Perfil y portada nuevos en `diseno/redes/logo-dorado/`. Plan: portafolio propio "Centauros BMX Race" en Meta Business (no dentro del de Sebas). No se publica nada hasta el 15 dic 2026.
 - Plan: inscripciones abren 15 dic 2026 (liga de inscripción con lista de espera + panel admin de alumnos, tutores, nivel y pagos); clases arrancan en enero 2027.
 
 ## Lista de espera (28 nov 2026)
