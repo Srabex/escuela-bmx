@@ -12,7 +12,7 @@ def logo(C=ORO, crin=('w','o','o'), nombre=BLA, bmx=ORO, lin=(ORO,ORO), bg=NEG, 
         x,y,w,h=map(float,vista.split()); o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{bg}"/>')
     if modo=='crin':
         cw,cr,cg=[col.get(c,c) for c in crin]
-        o.append(f'<defs><mask id="kc" maskUnits="userSpaceOnUse" x="-500" y="-500" width="3000" height="2000"><rect x="-500" y="-500" width="3000" height="2000" fill="white"/><path d="{T[1]}" fill="black" stroke="black" stroke-width="14"/></mask></defs><g mask="url(#kc)"><g transform="{tr}"><path d="{CR["white"]}" fill="{cw}" fill-rule="evenodd"/><path d="{CR["red"]}" fill="{cr}" fill-rule="evenodd"/><path d="{CR["green"]}" fill="{cg}" fill-rule="evenodd"/></g></g>')
+        o.append(f'<defs><mask id="kc" maskUnits="userSpaceOnUse" x="-500" y="-500" width="3000" height="2000"><rect x="-500" y="-500" width="3000" height="2000" fill="white"/><path d="{T[1]}" fill="black" stroke="black" stroke-width="14"/><circle cx="707" cy="265" r="13" fill="black"/></mask></defs><g mask="url(#kc)"><g transform="{tr}"><path d="{CR["white"]}" fill="{cw}" fill-rule="evenodd"/><path d="{CR["red"]}" fill="{cr}" fill-rule="evenodd"/><path d="{CR["green"]}" fill="{cg}" fill-rule="evenodd"/></g></g>')
     else:
         o.append(f'<defs><clipPath id="r"><path d="{T[2]}" fill-rule="evenodd"/></clipPath></defs><g clip-path="url(#r)"><rect x="0" y="0" width="2000" height="2000" fill="{crin[0]}"/></g>')
     # C con filo del fondo para separarla de la crin
