@@ -68,3 +68,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 
 - Nombre, logo y colores; OG 1200×630 con foto real (`diseno/og.html` → `public/og.jpg`); favicon .ico/.png, apple-touch-icon, icon-192/512, `site.webmanifest`; datos estructurados `SportsActivityLocation`; quitar banner y `noindex`; robots y sitemap.
 - Cloudflare: Import a repository → `Srabex/escuela-bmx`, build vacío, deploy `npx wrangler deploy`.
+
+### Portadas de los videos (6 dic 2026)
+- `img/pista/poster-bienvenida.jpg` y `poster-carlos.jpg` (720x1280) son portadas con marca: foto del video, logo arriba a la derecha, título, subtítulo y botón "Ver video". Fuente y script: `diseno/redes/portadas-video/` (`portada.py`, Playwright).
+- Los `<video>` de La pista van **sin `controls`** para que la portada se vea limpia; un script los pone a reproducir y les activa controles al tocarlos, y pausa el otro video. Si se cambia una portada, subir el `?v=` del poster.

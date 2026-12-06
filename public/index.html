@@ -151,6 +151,7 @@ footer .brand{color:#fff;margin-bottom:12px}
 .redes{display:flex;flex-wrap:wrap;gap:10px 22px}.redes a{display:inline-flex;align-items:center;gap:8px;color:var(--dirt);text-decoration:none;font-weight:600;min-height:44px}.redes a:hover span{text-decoration:underline}
 
 .pista .pgrid{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.pista video:not([controls]){cursor:pointer}
 .pista video{width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000;display:block;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .pista .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
 .pista .gal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
@@ -192,7 +193,7 @@ footer .brand{color:#fff;margin-bottom:12px}
 
 <section class="band dark pista" id="pista">
   <div class="wrap pgrid">
-    <video src="video/bienvenida.mp4" poster="img/pista/poster-bienvenida.jpg" controls playsinline preload="none" aria-label="Video de bienvenida de Fabián Chacón"></video>
+    <video src="video/bienvenida.mp4" poster="img/pista/poster-bienvenida.jpg?v=2" playsinline preload="none" aria-label="Video de bienvenida de Fabián Chacón"></video>
     <div>
       <div class="kicker">Ya estamos en la pista</div>
       <h2>Nuestros primeros Centauros ya ruedan</h2>
@@ -206,7 +207,7 @@ footer .brand{color:#fff;margin-bottom:12px}
         <img src="img/pista/curva.webp" alt="Alumno tomando una curva" loading="lazy" width="900" height="1125">
       </div>
       <div class="vids">
-        <figure><video src="video/carlos.mp4" poster="img/pista/poster-carlos.jpg" controls playsinline preload="none" aria-label="Carlos Torres, corredor Junior, habla de Centauros"></video><figcaption>Carlos Torres, corredor Junior: medalla CONADE 2025.</figcaption></figure>
+        <figure><video src="video/carlos.mp4" poster="img/pista/poster-carlos.jpg?v=2" playsinline preload="none" aria-label="Carlos Torres, corredor Junior, habla de Centauros"></video><figcaption>Carlos Torres, corredor Junior: medalla CONADE 2025.</figcaption></figure>
       </div>
       <div class="cta">
         <a class="btn red" href="/registro">Aparta tu lugar</a>
@@ -426,5 +427,6 @@ footer .brand{color:#fff;margin-bottom:12px}
 }
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>for(const v of document.querySelectorAll('.pista video'))v.addEventListener('click',()=>{if(!v.controls){v.controls=true;v.play()}},{once:false});document.addEventListener('play',e=>{for(const o of document.querySelectorAll('.pista video'))if(o!==e.target)o.pause()},true);</script>
 </body>
 </html>
