@@ -149,6 +149,15 @@ footer .brand{color:#fff;margin-bottom:12px}
 .place b,.sheet-h span:last-child{color:light-dark(var(--dirt2),var(--dirt))}
 .numplate small{color:var(--dirt)}
 .redes{display:flex;flex-wrap:wrap;gap:10px 22px}.redes a{display:inline-flex;align-items:center;gap:8px;color:var(--dirt);text-decoration:none;font-weight:600;min-height:44px}.redes a:hover span{text-decoration:underline}
+
+.pista .pgrid{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.pista video{width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000;display:block;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.pista .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.pista .gal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
+.pista .vids{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:16px;margin-top:28px}
+.pista .vids figure{margin:0}.pista .vids figcaption{font-size:14px;color:#cfcac0;margin-top:8px}
+.pista .cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:780px){.pista .pgrid{grid-template-columns:1fr}.pista .gal{grid-template-columns:repeat(2,1fr)}.pista video{max-width:420px;margin:0 auto}.pista .vids{grid-template-columns:1fr 1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Centauros BMX Race","description":"Escuela de BMX Race en Chihuahua para niños desde los 3 años.","url":"https://centaurosbmxrace.com/","logo":"https://centaurosbmxrace.com/icon-512.png","image":"https://centaurosbmxrace.com/og.jpg","email":"hola@centaurosbmxrace.com","sport":"BMX Racing","address":{"@type":"PostalAddress","addressLocality":"Chihuahua","addressRegion":"Chihuahua","addressCountry":"MX"},"sameAs":["https://www.instagram.com/centaurosbmxrace/","https://www.facebook.com/centaurosbmxrace"]}</script>
 </head>
@@ -156,16 +165,16 @@ footer .brand{color:#fff;margin-bottom:12px}
 
 <header class="top">
   <a class="brand" href="#inicio"><img src="img/simbolo.svg" alt="" width="90" height="27"> Centauros <small>BMX Race</small></a>
-  <nav><a href="#metodo">Método</a><a href="#niveles">Niveles</a><a href="#horarios">Horarios</a><a href="#precios">Precios</a><a href="#inscripcion">Inscripción</a></nav>
+  <nav><a href="#pista">La pista</a><a href="#metodo">Método</a><a href="#niveles">Niveles</a><a href="#horarios">Horarios</a><a href="#precios">Precios</a><a href="#inscripcion">Inscripción</a></nav>
 </header>
 
 <section class="band hero" id="inicio">
   <div class="wrap">
     <div class="hgrid">
       <div>
-        <div class="kicker">Inscripciones desde el 15 de diciembre · Clases en enero</div>
+        <div class="kicker">Arrancamos en enero · Cupos por grupo</div>
         <h1>Aparta tu <em>lugar</em></h1>
-        <p class="lead">Nueva escuela de BMX Race en Chihuahua para niños desde los 3 años. Entrenan con corredores profesionales que ruedan a su lado: se divierten, suben de nivel y, los que quieran, compiten.</p>
+        <p class="lead">Escuela de BMX Race en Chihuahua para niños desde los 3 años. Ya tenemos a los primeros alumnos rodando. Entrenan con corredores profesionales que ruedan a su lado: se divierten, suben de nivel y, los que quieran, compiten.</p>
         <div class="cta">
           <a class="btn red" href="/registro">Aparta tu lugar</a>
           <a class="btn ghost" data-wa="Quiero informes de la escuela." href="#">Pide informes</a>
@@ -177,6 +186,32 @@ footer .brand{color:#fff;margin-bottom:12px}
       <div><strong>3+</strong><span>años para empezar</span></div>
       <div><strong>4</strong><span>clases por semana</span></div>
       <div><strong>ProGate</strong><span>partidor y sensores</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark pista" id="pista">
+  <div class="wrap pgrid">
+    <video src="video/bienvenida.mp4" poster="img/pista/poster-bienvenida.jpg" controls playsinline preload="none" aria-label="Video de bienvenida de Fabián Chacón"></video>
+    <div>
+      <div class="kicker">Ya estamos en la pista</div>
+      <h2>Nuestros primeros Centauros ya ruedan</h2>
+      <p class="soft">Desde el Semillero con bici sin pedales hasta corredores que ya compiten. Arrancamos clases en enero y los lugares por grupo son contados: aparta el de tu hijo hoy.</p>
+      <div class="gal">
+        <img src="img/pista/grupo.webp" alt="Fabián con alumnos de Centauros en la rampa de arranque" loading="lazy" width="900" height="1125">
+        <img src="img/pista/semillero.webp" alt="Alumnos del Semillero en bici sin pedales" loading="lazy" width="900" height="1125">
+        <img src="img/pista/salto.webp" alt="Alumno saltando una loma de la pista" loading="lazy" width="900" height="1125">
+        <img src="img/pista/partidor.webp" alt="Alumno saliendo del partidor" loading="lazy" width="900" height="1125">
+        <img src="img/pista/fabian-ninos.webp" alt="Fabián Chacón con alumnos en la pista" loading="lazy" width="900" height="1125">
+        <img src="img/pista/curva.webp" alt="Alumno tomando una curva" loading="lazy" width="900" height="1125">
+      </div>
+      <div class="vids">
+        <figure><video src="video/carlos.mp4" poster="img/pista/poster-carlos.jpg" controls playsinline preload="none" aria-label="Carlos Torres, corredor Junior, habla de Centauros"></video><figcaption>Carlos Torres, corredor Junior: medalla CONADE 2025.</figcaption></figure>
+      </div>
+      <div class="cta">
+        <a class="btn red" href="/registro">Aparta tu lugar</a>
+        <a class="btn ghost" data-wa="Quiero informes de la escuela." href="#">Pide informes</a>
+      </div>
     </div>
   </div>
 </section>
@@ -324,8 +359,8 @@ footer .brand{color:#fff;margin-bottom:12px}
   <div class="wrap formgrid">
     <div>
       <h2>Inscríbelo</h2>
-      <p class="soft">Arrancamos en enero. Registra a tu hijo en la lista de espera y te avisamos primero cuando abran las inscripciones.</p>
-      <p><a class="btn red" href="/registro">Registrarme en la lista de espera</a></p>
+      <p class="soft"><b>Arrancamos en enero y los lugares por grupo son contados.</b> Aparta el lugar de tu hijo en la lista de espera y te contactamos primero para inscribirlo.</p>
+      <p><a class="btn red" href="/registro">Aparta tu lugar</a></p>
       <p class="soft">¿Prefieres preguntar antes? Llena estos datos y se abre WhatsApp con tu mensaje listo.</p>
       <p class="note">No pedimos datos médicos aquí: eso lo vemos en persona al inscribir.</p>
     </div>
