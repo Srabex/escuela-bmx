@@ -1,0 +1,154 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@page{size:letter;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',sans-serif;color:#151618;font-size:10.5pt;line-height:1.4}
+.pg{width:8.5in;height:11in;padding:.55in .6in;position:relative;page-break-after:always;overflow:hidden}
+.pg:last-child{page-break-after:auto}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif}
+h1{font-weight:900;font-style:italic;text-transform:uppercase;font-size:34pt;line-height:.9}
+h2{font-weight:900;font-style:italic;text-transform:uppercase;font-size:20pt;margin:0 0 8pt;display:flex;align-items:center;gap:10pt}
+h2:before{content:"";width:26pt;height:4pt;background:#C9A35B;transform:skewX(-20deg)}
+h3{font-weight:800;text-transform:uppercase;font-size:11.5pt;letter-spacing:.04em;margin:12pt 0 4pt}
+.gold{color:#9A7A38}
+p{margin:0 0 6pt}
+table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:4pt 0 8pt}
+th{background:#151618;color:#fff;text-align:left;font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:5pt 7pt;font-size:9.5pt}
+td{padding:3.5pt 7pt;border-bottom:1px solid #ddd;vertical-align:top}
+td b{font-weight:700}
+code{font-family:'Barlow Condensed';font-weight:600;background:#f3efe6;padding:0 3pt;border-radius:2pt;font-size:10pt}
+.hero{background:#151618;color:#fff;margin:-.55in -.6in 14pt;padding:.4in .6in .3in;display:flex;justify-content:space-between;align-items:flex-end}
+.hero img{width:2.6in}
+.hero .k{color:#C9A35B;font-family:'Barlow Condensed';font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:10pt;margin-bottom:6pt}
+.note{background:#f7f3ea;border-left:4pt solid #C9A35B;padding:8pt 10pt;margin:8pt 0;font-size:9.8pt}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7pt;margin:4pt 0 10pt}
+.cell{border-radius:4pt;height:1.05in;display:flex;align-items:center;justify-content:center;padding:8pt}
+.cell img{max-width:100%;max-height:100%}
+.cap{font-size:8pt;text-align:center;margin-top:3pt;line-height:1.2}
+.cap b{font-family:'Barlow Condensed';font-size:9pt;text-transform:uppercase}
+.dk{background:#151618}.lt{background:#fff;border:1px solid #ddd}.gr{background:#7d7f84}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8pt;margin:4pt 0 8pt}
+.sw div{border:1px solid #ddd;border-radius:4pt;overflow:hidden;font-size:8.6pt;line-height:1.35}
+.sw i{display:block;height:.55in}
+.sw p{padding:5pt 7pt;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16pt}
+.foot{position:absolute;bottom:.35in;left:.6in;right:.6in;font-size:8pt;color:#888;display:flex;justify-content:space-between;border-top:1px solid #e5e5e5;padding-top:5pt}
+ul{margin:0 0 6pt 14pt}li{margin-bottom:2pt}
+.dont{display:grid;grid-template-columns:repeat(4,1fr);gap:8pt}
+.dont div{text-align:center;font-size:8.4pt}
+.dont .b{height:.75in;background:#f3f3f3;border-radius:4pt;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:3pt}
+.dont .b:after{content:"✕";position:absolute;top:2pt;right:5pt;color:#d22;font-weight:900;font-size:12pt}
+.shirts{display:flex;gap:14pt;justify-content:center;margin:6pt 0}
+.shirts figure{text-align:center;font-size:8.5pt}
+</style></head><body>
+
+<!-- PAGINA 1 -->
+<div class="pg">
+ <div class="hero"><div><div class="k">Guía para imprenta y bordado</div><h1>Logo<br><span style="color:#C9A35B">Centauros</span><br>BMX Race</h1></div><img src="V/Centauros-logo-fondo-oscuro.svg"></div>
+ <p>Esta carpeta trae el logo oficial de <b>Centauros BMX Race</b> (escuela de BMX Race, Chihuahua) listo para producir playeras, sudaderas, jerseys, gorras y demás artículos. Por favor usen <b>solo estos archivos</b>: no redibujen, no cambien colores ni proporciones y no tomen el logo de redes sociales o capturas de pantalla.</p>
+
+ <h2>Qué trae el zip</h2>
+ <table>
+  <tr><th style="width:32%">Carpeta</th><th>Contenido</th></tr>
+  <tr><td><b>01 Vector (PDF, EPS, SVG)</b></td><td>Archivos vectoriales: se agrandan sin perder calidad. Abren en Illustrator, CorelDRAW, Inkscape y en el software del plotter o de ponchado. Letras ya convertidas a curvas (no ocupan tipografía).</td></tr>
+  <tr><td><b>02 PNG 300 dpi transparente</b></td><td>Imágenes con fondo transparente a 30 cm de ancho a 300 dpi (3543 px). Para DTF, sublimación o vinil de impresión.</td></tr>
+  <tr><td><b>03 Referencias</b></td><td>Ideas de cómo se ve el logo en jerseys y merch. <b>Son referencia visual, no archivos de producción.</b></td></tr>
+ </table>
+
+ <h2>Qué archivo usar según la técnica</h2>
+ <table>
+  <tr><th style="width:24%">Técnica</th><th style="width:30%">Archivo</th><th>Notas</th></tr>
+  <tr><td><b>Serigrafía</b></td><td>PDF o EPS de <code>01 Vector</code></td><td>Tintas directas (ver colores Pantone). Versión a 2 tintas o a 1 tinta para abaratar. Sobre prenda oscura, el dorado necesita base blanca.</td></tr>
+  <tr><td><b>DTF / vinil de impresión</b></td><td>PNG de <code>02 PNG</code> o PDF</td><td>Imprimir al tamaño final indicado abajo. No usar el PNG más grande que 30 cm (para eso, el PDF).</td></tr>
+  <tr><td><b>Vinil textil de corte (plancha)</b></td><td>Versiones <b>1 tinta</b> en PDF/EPS/SVG</td><td>Una pieza por color. Las puntas de la crin (las líneas de velocidad) son finas: respetar el tamaño mínimo para que se puedan depilar.</td></tr>
+  <tr><td><b>Bordado</b></td><td>PDF o EPS para que el bordador haga el ponchado</td><td>Respetar el tamaño mínimo. Si el bordador necesita simplificar las puntas finas de la crin, que mande muestra antes de producir.</td></tr>
+  <tr><td><b>Sublimación</b></td><td>PNG o PDF</td><td>Solo sobre poliéster blanco o claro (jerseys).</td></tr>
+ </table>
+ <div class="note"><b>Antes de producir todo el lote:</b> por favor manden <b>foto de una muestra física</b> (o prueba de color) para aprobar el tono del dorado y el tamaño. Contacto: hola@centaurosbmxrace.com</div>
+ <div class="foot"><span>Centauros BMX Race · Guía de logo para imprenta</span><span>1 / 3</span></div>
+</div>
+
+<!-- PAGINA 2 -->
+<div class="pg">
+ <h2>Versiones del logo</h2>
+ <p>Hay dos piezas: el <b>logo completo</b> (C con crin + CENTAUROS BMX RACE) y el <b>símbolo</b> (solo la C con la crin), para mangas, gorras, espaldas pequeñas o cuando el espacio no alcanza para las letras.</p>
+ <h3>Logo completo</h3>
+ <div class="grid">
+  <div><div class="cell dk"><img src="V/Centauros-logo-fondo-oscuro.svg"></div><div class="cap"><b>fondo-oscuro</b><br>Dorado + blanco</div></div>
+  <div><div class="cell lt"><img src="V/Centauros-logo-fondo-claro.svg"></div><div class="cap"><b>fondo-claro</b><br>Dorado + negro</div></div>
+  <div><div class="cell lt"><img src="V/Centauros-logo-1-tinta-dorado.svg"></div><div class="cap"><b>1-tinta-dorado</b><br>Todo dorado</div></div>
+  <div><div class="cell dk"><img src="V/Centauros-logo-1-tinta-blanco.svg"></div><div class="cap"><b>1-tinta-blanco</b><br>Todo blanco</div></div>
+  <div><div class="cell lt"><img src="V/Centauros-logo-1-tinta-negro.svg"></div><div class="cap"><b>1-tinta-negro</b><br>Todo negro</div></div>
+ </div>
+ <h3>Símbolo</h3>
+ <div class="grid">
+  <div><div class="cell dk"><img src="V/Centauros-simbolo-fondo-oscuro.svg"></div><div class="cap"><b>fondo-oscuro</b></div></div>
+  <div><div class="cell lt"><img src="V/Centauros-simbolo-fondo-claro.svg"></div><div class="cap"><b>fondo-claro</b></div></div>
+  <div><div class="cell lt"><img src="V/Centauros-simbolo-1-tinta-dorado.svg"></div><div class="cap"><b>1-tinta-dorado</b></div></div>
+  <div><div class="cell dk"><img src="V/Centauros-simbolo-1-tinta-blanco.svg"></div><div class="cap"><b>1-tinta-blanco</b></div></div>
+  <div><div class="cell lt"><img src="V/Centauros-simbolo-1-tinta-negro.svg"></div><div class="cap"><b>1-tinta-negro</b></div></div>
+ </div>
+
+ <h2>Qué versión va en cada color de prenda</h2>
+ <table>
+  <tr><th style="width:36%">Color de la prenda</th><th>Versión</th></tr>
+  <tr><td><b>Negra</b> (la principal de la marca), azul marino, gris Oxford</td><td><b>fondo-oscuro</b> (dorado + blanco). Alternativas: 1-tinta-dorado o 1-tinta-blanco</td></tr>
+  <tr><td><b>Blanca</b>, hueso, gris claro</td><td><b>fondo-claro</b> (dorado + negro). Alternativas: 1-tinta-negro o 1-tinta-dorado</td></tr>
+  <tr><td>Colores medios o intensos (rosa del jersey femenil, rojo, etc.)</td><td><b>1-tinta-blanco</b> o <b>1-tinta-negro</b>, el que más contraste. Si se usa dorado, que sea con base blanca</td></tr>
+  <tr><td>Bordado o una sola tinta para abaratar</td><td>Cualquier versión <b>1 tinta</b></td></tr>
+ </table>
+
+ <h2>Colores</h2>
+ <div class="sw">
+  <div><i style="background:#C9A35B"></i><p><b>Dorado Centauros</b><br>Pantone <b>7407 C</b> (aprox.)<br>Metálico opcional: 871 C<br>HEX #C9A35B · RGB 201 163 91<br>CMYK aprox. 0 22 60 20</p></div>
+  <div><i style="background:#fff;border-bottom:1px solid #ddd"></i><p><b>Blanco</b><br>Blanco de alto cubrimiento<br>HEX #FFFFFF<br>CMYK 0 0 0 0</p></div>
+  <div><i style="background:#151618"></i><p><b>Negro</b><br>Pantone Black 6 C / negro textil<br>HEX #151618<br>CMYK aprox. 70 60 60 85</p></div>
+  <div><i style="background:#E4007C"></i><p><b>Rosa (solo jersey femenil)</b><br>No es color del logo<br>Pantone 213 C (aprox.)<br>HEX #E4007C</p></div>
+ </div>
+ <p style="font-size:9pt">Los Pantone son la referencia más cercana; el tono final depende de la tela y la tinta. <b>El dorado no debe verse amarillo ni café</b>: si duda, mandar muestra.</p>
+ <div class="foot"><span>Centauros BMX Race · Guía de logo para imprenta</span><span>2 / 3</span></div>
+</div>
+
+<!-- PAGINA 3 -->
+<div class="pg">
+ <h2>Tamaños y ubicación sugeridos</h2>
+ <table>
+  <tr><th style="width:34%">Ubicación</th><th style="width:20%">Pieza</th><th>Ancho sugerido</th></tr>
+  <tr><td>Pecho izquierdo (playera, sudadera, polo)</td><td>Logo completo</td><td>9 – 10 cm adulto · 7 – 8 cm niño</td></tr>
+  <tr><td>Frente centrado</td><td>Logo completo</td><td>25 – 28 cm adulto · 18 – 22 cm niño</td></tr>
+  <tr><td>Espalda</td><td>Logo completo</td><td>28 – 30 cm adulto · 20 – 24 cm niño (a unos 8 cm bajo el cuello)</td></tr>
+  <tr><td>Manga o puño</td><td>Símbolo</td><td>7 – 9 cm</td></tr>
+  <tr><td>Gorra (frente)</td><td>Símbolo o logo completo</td><td>Símbolo 9 – 10 cm · logo 10 – 11 cm</td></tr>
+  <tr><td>Termo, taza, calcomanía</td><td>Símbolo o logo completo</td><td>Según la pieza, respetando el mínimo</td></tr>
+ </table>
+
+ <div class="two">
+  <div>
+   <h3>Tamaño mínimo</h3>
+   <ul>
+    <li><b>Logo completo:</b> 5 cm de ancho impreso · 7 cm bordado o en vinil de corte (para que "BMX RACE" se lea).</li>
+    <li><b>Símbolo:</b> 2.5 cm impreso · 4 cm bordado o vinil de corte.</li>
+    <li>Más chico que eso, usar el símbolo en lugar del logo completo.</li>
+   </ul>
+   <h3>Espacio libre</h3>
+   <p>Dejar alrededor del logo un espacio libre de al menos la <b>mitad de la altura de la C</b>: sin costuras, cierres, otros logos ni textos encima.</p>
+  </div>
+  <div>
+   <h3>Proporción</h3>
+   <p>Siempre escalar proporcionalmente (con Shift / "mantener proporción"). El logo ya viene inclinado hacia adelante: esa inclinación es parte del diseño, no hay que corregirla.</p>
+   <h3>Para el diseñador de la imprenta</h3>
+   <p style="font-size:9.5pt">Los vectores usan máscaras de recorte (clipping) para los cortes de la C y de la A. Si su plotter o software de ponchado lo pide, en Illustrator: seleccionar todo → <i>Objeto › Máscara de recorte › Soltar</i> y unir con <i>Buscatrazos</i>. Revisar que el resultado se vea igual al PDF.</p>
+  </div>
+ </div>
+
+ <h2 style="margin-top:8pt">No hacer</h2>
+ <div class="dont">
+  <div><div class="b"><img src="V/Centauros-logo-fondo-claro.svg" style="width:85%;transform:scaleX(1.35) scaleY(.75)"></div>Estirar o aplastar</div>
+  <div><div class="b"><img src="V/Centauros-logo-fondo-claro.svg" style="width:80%;filter:hue-rotate(160deg) saturate(2)"></div>Cambiar los colores</div>
+  <div><div class="b" style="background:#C9A35B"><img src="V/Centauros-logo-1-tinta-blanco.svg" style="width:80%"></div>Poner sobre fondo que no contrasta</div>
+  <div><div class="b"><img src="V/Centauros-logo-fondo-claro.svg" style="width:80%;filter:drop-shadow(4px 4px 0 #e33)"></div>Agregar sombras, contornos o efectos</div>
+ </div>
+
+ <div class="note" style="margin-top:14pt">Dudas o aprobaciones: <b>hola@centaurosbmxrace.com</b> · centaurosbmxrace.com · Instagram y Facebook @centaurosbmxrace</div>
+ <div class="foot"><span>Centauros BMX Race · Guía de logo para imprenta</span><span>3 / 3</span></div>
+</div>
+</body></html>
