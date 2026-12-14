@@ -101,6 +101,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--soft);padding:8px 2px
     <button role="tab" data-tab="alumnos">Alumnos</button>
     <button role="tab" data-tab="espera">Lista de espera <span class="n" id="nEspera" hidden></span></button>
     <button role="tab" data-tab="pagos">Pagos del mes</button>
+    <button role="tab" data-tab="encuesta">Encuesta nombre <span class="n" id="nEnc" hidden></span></button>
   </div>
 
   <div id="cargando" class="cargando">Cargando…</div>
@@ -128,6 +129,12 @@ details summary{cursor:pointer;font-weight:700;color:var(--soft);padding:8px 2px
     <p class="meta" style="margin:0 0 10px;color:var(--soft)">Registros de centaurosbmxrace.com/registro. Al tocar <b>Inscribir</b> el niño pasa a Alumnos con sus datos y la cuota de su nivel.</p>
     <div class="lista" id="lEspera"></div>
     <details id="dOtros"><summary id="sOtros"></summary><div class="lista" id="lOtros"></div></details>
+  </section>
+
+  <section id="t-encuesta" hidden>
+    <p class="meta" style="margin:0 0 10px;color:var(--soft)">Respuestas de <b>centaurosbmxrace.com/nombre</b>. Si alguien contestó dos veces se muestra su última respuesta.</p>
+    <div class="bar"><button class="btn" id="copiarEnc">Copiar todas (para Claude)</button><button class="btn ghost" id="ligaEnc">Copiar liga de la encuesta</button></div>
+    <div class="lista" id="lEnc"></div>
   </section>
 
   <section id="t-pagos" hidden>
@@ -266,9 +273,49 @@ function pintar() {
   $("nEspera").textContent = espera.filter((r) => r.estado === "espera").length;
   $("nEspera").hidden = !espera.some((r) => r.estado === "espera");
   document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
-  ["cobranza", "alumnos", "espera", "pagos"].forEach((t) => ($("t-" + t).hidden = t !== tab));
-  ({ cobranza: pCobranza, alumnos: pAlumnos, espera: pEspera, pagos: pPagos })[tab]();
+  ["cobranza", "alumnos", "espera", "pagos", "encuesta"].forEach((t) => ($("t-" + t).hidden = t !== tab));
+  ({ cobranza: pCobranza, alumnos: pAlumnos, espera: pEspera, pagos: pPagos, encuesta: pEncuesta })[tab]();
 }
+
+// ---------- Encuesta del nombre ----------
+const PREG = [
+  ["publico", "1. ¿A quién debe gustarle primero?"], ["personalidad", "2. Personalidad"], ["personalidad_otra", "2. Otras palabras"],
+  ["referencias", "3. Equipos/marcas que le gustan"], ["idioma", "4. Idioma"], ["palabras", "5. Una o dos palabras"],
+  ["chihuahua", "6. ¿Que se sienta de Chihuahua?"], ["tipo", "7. Tipo de nombre"], ["conservar", "8. Conservar de Centauros"],
+  ["gentilicio", "9. Los alumnos son los…"], ["grito", "10. Grito en la pista"], ["diferencia", "11. Qué hace diferente a la escuela"],
+  ["propuestas", "12. Nombres que propone"],
+];
+let encuesta = null;
+function ultimasEnc() {
+  const vistos = new Set(), out = [];
+  for (const r of encuesta || []) { const k = r.nombre.trim().toLowerCase(); if (vistos.has(k)) continue; vistos.add(k); out.push(r); }
+  return out;
+}
+const valEnc = (v) => Array.isArray(v) ? v.join(", ") : (v ?? "");
+async function pEncuesta() {
+  const l = $("lEnc");
+  if (!encuesta) {
+    l.innerHTML = '<div class="cargando">Cargando respuestas…</div>';
+    try { const r = await fetch("/api/admin/encuesta-nombre", { cache: "no-store" }); const j = await r.json(); encuesta = j.respuestas || []; }
+    catch { l.innerHTML = '<div class="vacio">No pude cargar las respuestas.</div>'; return; }
+  }
+  const rs = ultimasEnc();
+  $("nEnc").textContent = rs.length; $("nEnc").hidden = !rs.length;
+  if (!rs.length) { l.innerHTML = '<div class="vacio">Todavía nadie contesta. Manda la liga al grupo: centaurosbmxrace.com/nombre</div>'; return; }
+  l.innerHTML = rs.map((r) => {
+    const d = JSON.parse(r.respuestas || "{}");
+    const filas = PREG.filter(([k]) => d[k] && valEnc(d[k])).map(([k, t]) => `<div style="margin-top:6px"><span class="meta">${esc(t)}</span><br>${esc(valEnc(d[k])).replace(/\n/g, "<br>")}</div>`).join("");
+    return `<details class="item" style="display:block"><summary style="cursor:pointer"><b>${esc(r.nombre)}</b> <span class="meta">${esc(r.rol || "")} · ${esc((r.creado || "").slice(0, 16))}</span>${d.propuestas ? `<div class="meta">Propone: ${esc(valEnc(d.propuestas)).replace(/\n/g, ", ")}</div>` : ""}</summary>${filas}</details>`;
+  }).join("");
+}
+function textoEnc() {
+  return "Respuestas de la encuesta del nombre de la escuela de BMX (" + ultimasEnc().length + " personas):\n\n" + ultimasEnc().map((r) => {
+    const d = JSON.parse(r.respuestas || "{}");
+    return "### " + r.nombre + (r.rol ? " (" + r.rol + ")" : "") + "\n" + PREG.filter(([k]) => d[k] && valEnc(d[k])).map(([k, t]) => "- " + t + ": " + valEnc(d[k]).replace(/\n/g, " / ")).join("\n");
+  }).join("\n\n");
+}
+$("copiarEnc").onclick = async () => { if (!encuesta) await pEncuesta(); try { await navigator.clipboard.writeText(textoEnc()); toast("Copiado. Pégalo en el chat de Claude."); } catch { prompt("Copia esto:", textoEnc()); } };
+$("ligaEnc").onclick = async () => { try { await navigator.clipboard.writeText("https://centaurosbmxrace.com/nombre"); toast("Liga copiada"); } catch { prompt("Liga:", "https://centaurosbmxrace.com/nombre"); } };
 
 function pCobranza() {
   const aviso = $("avisoInicio");

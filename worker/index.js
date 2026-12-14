@@ -20,6 +20,14 @@ export const ESQUEMA = `CREATE TABLE IF NOT EXISTS registros (
   comentarios TEXT
 )`;
 
+export const ESQUEMA_NOMBRE = `CREATE TABLE IF NOT EXISTS encuesta_nombre (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  creado TEXT NOT NULL DEFAULT (datetime('now')),
+  nombre TEXT NOT NULL,
+  rol TEXT,
+  respuestas TEXT NOT NULL
+)`;
+
 let listo = false;
 async function asegurarTablas(db) {
   if (listo) return;
@@ -56,6 +64,26 @@ export function validar(d) {
   return { datos: r, errores };
 }
 
+// Encuesta interna para elegir el nombre de la escuela (/nombre).
+const CAMPOS_ENCUESTA = ["publico", "personalidad", "personalidad_otra", "referencias", "idioma", "palabras", "chihuahua", "tipo", "conservar", "gentilicio", "grito", "diferencia", "propuestas"];
+async function encuestaNombre(request, env) {
+  let d;
+  try { d = await request.json(); } catch { return json({ ok: false, error: "Datos inválidos." }, 400); }
+  if (d.sitio) return json({ ok: true });
+  const nombre = limpiar(d.nombre, 80);
+  if (!nombre) return json({ ok: false, error: "Escribe tu nombre." }, 400);
+  const r = {};
+  for (const k of CAMPOS_ENCUESTA) {
+    const v = d[k];
+    if (Array.isArray(v)) r[k] = v.slice(0, 12).map((x) => limpiar(x, 80)).filter(Boolean);
+    else if (v != null && String(v).trim()) r[k] = String(v).trim().slice(0, 1500);
+  }
+  await env.DB.prepare(ESQUEMA_NOMBRE).run();
+  await env.DB.prepare("INSERT INTO encuesta_nombre (nombre, rol, respuestas) VALUES (?,?,?)")
+    .bind(nombre, limpiar(d.rol, 40), JSON.stringify(r)).run();
+  return json({ ok: true });
+}
+
 async function registrar(request, env) {
   let d;
   try { d = await request.json(); } catch { return json({ ok: false, errores: ["Datos inválidos."] }, 400); }
@@ -80,6 +108,11 @@ export default {
     if (/^\/admin(\/|\.html)?$/.test(url.pathname) || url.pathname.startsWith("/api/admin/")) {
       try { return await atenderAdmin(request, env, url, ESQUEMA); }
       catch (e) { console.error(e); return json({ ok: false, error: "Error del servidor: " + (e.message || e) }, 500); }
+    }
+    if (url.pathname === "/api/nombre") {
+      if (request.method !== "POST") return json({ ok: false }, 405);
+      try { return await encuestaNombre(request, env); }
+      catch (e) { console.error(e); return json({ ok: false, error: "No pudimos guardar tus respuestas." }, 500); }
     }
     if (url.pathname === "/api/registro") {
       if (request.method !== "POST") return json({ ok: false }, 405);

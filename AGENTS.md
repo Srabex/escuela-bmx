@@ -72,3 +72,8 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 ### Portadas de los videos (6 dic 2026)
 - `img/pista/poster-bienvenida.jpg` y `poster-carlos.jpg` (720x1280) son portadas con marca: foto del video, logo arriba a la derecha, título, subtítulo y botón "Ver video". Fuente y script: `diseno/redes/portadas-video/` (`portada.py`, Playwright).
 - Los `<video>` de La pista van **sin `controls`** para que la portada se vea limpia; un script los pone a reproducir y les activa controles al tocarlos, y pausa el otro video. Si se cambia una portada, subir el `?v=` del poster.
+
+## Encuesta del nombre nuevo (14 dic 2026)
+- "Centauros" no se puede registrar; el grupo busca nombre nuevo. Encuesta interna en **`/nombre`** (`public/nombre.html`, `noindex`): nombre de quien contesta + rol + 12 preguntas (público, personalidad, referencias, idioma, palabras, Chihuahua, tipo, qué conservar, "los alumnos son los…", grito, diferencia, propuestas). Guarda en D1 tabla `encuesta_nombre` (nombre, rol, respuestas JSON) vía `POST /api/nombre` en `worker/index.js`.
+- Se ve en el panel `/admin`, pestaña **Encuesta nombre** (`GET /api/admin/encuesta-nombre`, protegido por Access); muestra la última respuesta de cada persona y tiene **Copiar todas (para Claude)**.
+- Cuando se elija nombre: quitar la página y, si se quiere, la tabla.

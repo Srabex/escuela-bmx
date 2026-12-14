@@ -172,7 +172,15 @@ export async function atenderAdmin(request, env, url, esquemaRegistros) {
   const ruta = url.pathname.replace("/api/admin", "");
   let d = {};
   if (request.method === "POST") { try { d = await request.json(); } catch { return json({ ok: false, error: "Datos inválidos." }, 400); } }
-  else if (ruta !== "/datos") return json({ ok: false }, 405);
+  else if (ruta !== "/datos" && ruta !== "/encuesta-nombre") return json({ ok: false }, 405);
+
+  if (ruta === "/encuesta-nombre") {
+    await db.prepare(`CREATE TABLE IF NOT EXISTS encuesta_nombre (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, creado TEXT NOT NULL DEFAULT (datetime('now')),
+      nombre TEXT NOT NULL, rol TEXT, respuestas TEXT NOT NULL)`).run();
+    const r = await db.prepare("SELECT * FROM encuesta_nombre ORDER BY id DESC").all();
+    return json({ ok: true, respuestas: r.results });
+  }
 
   if (ruta === "/datos") {
     const [a, p, r] = await db.batch([
