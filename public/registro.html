@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lista de espera · Centauros BMX Race</title>
-<meta name="description" content="Registra a tu hijo en la lista de espera de Centauros BMX Race. Arrancamos en enero en Chihuahua.">
+<title>Lista de espera · Legado BMX Racing</title>
+<meta name="description" content="Registra a tu hijo en la lista de espera de Legado BMX Racing. Arrancamos en enero en Chihuahua.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://centaurosbmxrace.com/registro">
-<meta property="og:title" content="Lista de espera · Centauros BMX Race">
+<meta property="og:title" content="Lista de espera · Legado BMX Racing">
 <meta property="og:description" content="Arrancamos en enero. Registra a tu hijo y te avisamos primero cuando abran inscripciones.">
-<meta property="og:image" content="https://centaurosbmxrace.com/og.jpg?v=5">
+<meta property="og:image" content="https://centaurosbmxrace.com/og.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico?v=4" sizes="any">
-<link rel="icon" type="image/png" href="/favicon-32.png?v=4">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="icon" href="/favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=5">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#151618">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,11 +66,11 @@ footer{text-align:center;font-size:14px;color:var(--soft);padding:0 18px 40px}
 </style>
 </head>
 <body>
-<header><a href="/"><img src="/img/simbolo.svg" alt="" width="86" height="26"> Centauros <small>BMX Race</small></a></header>
+<header><a href="/"><img src="/img/simbolo.svg?v=2" alt="" width="38" height="26"> Legado <small>BMX Racing</small></a></header>
 
 <section class="hero">
   <div class="in">
-    <img src="/img/logo.svg" alt="" width="240" height="93">
+    <img src="/img/logo.svg?v=2" alt="Legado BMX Racing" width="260" height="65">
     <div>
       <div class="tag">Arrancamos en enero</div>
       <h1>Lista de espera</h1>
@@ -116,7 +116,7 @@ footer{text-align:center;font-size:14px;color:var(--soft);padding:0 18px 40px}
       <label><div>Comentarios <span>(opcional)</span></div><textarea name="comentarios" placeholder="Algo que debamos saber: horario que le acomoda, hermanos, etc."></textarea></label>
     </fieldset>
     <input class="trap" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="check"><input type="checkbox" name="acepto" required> Acepto que Centauros BMX Race guarde estos datos solo para contactarme sobre la escuela.</label>
+    <label class="check"><input type="checkbox" name="acepto" required> Acepto que Legado BMX Racing guarde estos datos solo para contactarme sobre la escuela.</label>
     <div class="err" id="err" hidden></div>
     <button class="btn" id="b" type="submit">Quiero mi lugar</button>
     <p class="note">No pedimos datos médicos aquí: eso lo vemos en persona al inscribir.</p>
@@ -133,7 +133,7 @@ footer{text-align:center;font-size:14px;color:var(--soft);padding:0 18px 40px}
   </div>
 </main>
 
-<footer>Centauros BMX Race · Chihuahua · <a href="mailto:hola@centaurosbmxrace.com">hola@centaurosbmxrace.com</a></footer>
+<footer>Legado BMX Racing · Chihuahua · <a href="mailto:hola@centaurosbmxrace.com">hola@centaurosbmxrace.com</a></footer>
 
 <script>
 const WA = "526142355166";
@@ -157,7 +157,7 @@ f.addEventListener("submit", async (e) => {
     if (!r.ok || !j.ok) return mostrarErrores(j.errores || ["No pudimos guardar el registro. Intenta de nuevo."]);
     const nombre = d.alumno.trim().split(/\s+/)[0];
     document.getElementById("ok-t").textContent = nombre + " ya está en la lista";
-    document.getElementById("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola, vengo de centaurosbmxrace.com. Acabo de registrar a " + d.alumno.trim() + " en la lista de espera.");
+    document.getElementById("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola, vengo de la página de Legado BMX Racing. Acabo de registrar a " + d.alumno.trim() + " en la lista de espera.");
     f.hidden = true; ok.hidden = false; window.scrollTo({top:0, behavior:"smooth"});
   } catch { mostrarErrores(["Sin conexión. Revisa tu internet e intenta de nuevo."]); }
   finally { b.disabled = false; b.textContent = "Quiero mi lugar"; }

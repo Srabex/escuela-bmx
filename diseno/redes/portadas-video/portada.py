@@ -1,6 +1,6 @@
 import sys
 from playwright.sync_api import sync_playwright
-LOGO="/home/claude/escuela-bmx/diseno/marca/combinado/final/transp/logo-principal.svg"
+LOGO="/home/claude/escuela-bmx/diseno/marca/legado/web/logo-vertical-oscuro.svg"
 T='''<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#151618;font-family:'Barlow Condensed',sans-serif}
@@ -20,7 +20,7 @@ h1 em{color:#C9A35B;font-style:italic}
 </style></head><body><div class="ph"></div><div class="top"></div><div class="bot"></div>
 <img class="logo" src="file://'''+LOGO+'''">
 <div class="txt"><div class="k">{k}</div><h1>{h}</h1><div class="s">{s}</div><div class="pill"><i></i>Ver video · {d}</div></div></body></html>'''
-P=[dict(n='bienvenida',img='/home/claude/video/portadas/fabian.jpg',pos='top',k='Mensaje de bienvenida',h='Bienvenidos a <em>Centauros</em>',fs=150,s='Fabián Chacón · Entrenador principal',d='1 min'),
+P=[dict(n='bienvenida',img='/home/claude/video/portadas/fabian.jpg',pos='top',k='Mensaje de bienvenida',h='Bienvenidos a <em>Legado</em>',fs=150,s='Fabián Chacón · Entrenador principal',d='1 min'),
    dict(n='carlos',img='/home/claude/video/portadas/carlos.jpg',pos='top',k='Corredor Junior',h='Carlos <em>Torres</em>',fs=170,s='Medalla CONADE 2025',d='40 seg')]
 with sync_playwright() as p:
   b=p.chromium.launch(); pg=b.new_page(viewport={'width':1080,'height':1920})

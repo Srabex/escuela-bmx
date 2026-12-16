@@ -1,4 +1,4 @@
-// Panel administrativo de Centauros BMX Race: alumnos, tutores, niveles y pagos.
+// Panel administrativo de Legado BMX Racing (antes Centauros): alumnos, tutores, niveles y pagos.
 // Protegido con Cloudflare Access (team asesorsebas). El Worker vuelve a verificar
 // el token de Access y que el correo esté en ADMIN_EMAILS. Si falta la
 // configuración, el panel queda cerrado (nunca abierto por error).

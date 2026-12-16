@@ -1,4 +1,4 @@
-// Centauros BMX Race: sitio estático + lista de espera en D1 + panel /admin.
+// Legado BMX Racing (antes Centauros BMX Race): sitio estático + lista de espera en D1 + panel /admin.
 import { atenderAdmin } from "./admin.js";
 
 const DOMINIO = "centaurosbmxrace.com";
