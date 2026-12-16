@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1500px;background:#E9E7E2;font-family:Barlow,sans-serif;padding-bottom:40px}
+h1{font:900 italic 44px "Barlow Condensed";text-transform:uppercase;margin:34px 50px 2px;color:#151618}
+p{margin:0 50px 20px;font-size:18px;color:#555}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 50px}
+.op{background:#fff;border-radius:12px;box-shadow:0 1px 3px #0002;overflow:hidden}
+.op h3{font:800 italic 22px "Barlow Condensed";text-transform:uppercase;margin:14px 18px 2px;color:#151618}
+.op small{display:block;margin:0 18px 10px;color:#666;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr}
+.row div{height:210px;display:flex;align-items:center;justify-content:center}
+.l{--m:#0B4A2E;--a:#C9A35B;--bg:#fff;background:#fff;border-top:1px solid #eee}
+.d{--m:#fff;--a:#C9A35B;--bg:#151618;background:#151618}
+svg{width:92%;height:auto;overflow:visible}
+</style></head><body>
+<h1>Legado BMX Racing · opciones solo texto</h1>
+<p>6 caminos tipográficos con un detalle de BMX en la letra. Cada uno en claro (verde y dorado) y en oscuro (blanco y dorado sobre negro).</p>
+<div class="g" id="g"></div>
+<template id="t1"><!-- Carrera: cortes de velocidad -->
+<svg viewBox="0 0 600 230"><defs><clipPath id="CID"><rect x="0" y="0" width="600" height="230"/></clipPath></defs>
+<text x="300" y="150" text-anchor="middle" font-family="Barlow Condensed" font-weight="900" font-style="italic" font-size="170" fill="var(--m)" textLength="520" lengthAdjust="spacingAndGlyphs">LEGADO</text>
+<g fill="var(--bg)" transform="skewX(-12)"><rect x="330" y="80" width="340" height="6"/><rect x="380" y="98" width="290" height="6"/><rect x="430" y="116" width="240" height="6"/></g>
+<rect x="40" y="172" width="520" height="4" fill="var(--a)"/>
+<text x="300" y="214" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="32" letter-spacing="14" fill="var(--a)">BMX RACING</text></svg></template>
+<template id="t2"><!-- Partidor: linea de rampa -->
+<svg viewBox="0 0 600 230">
+<text x="300" y="140" text-anchor="middle" font-family="Anton" font-size="150" fill="var(--m)" transform="skewX(-10) translate(25 0)" textLength="500" lengthAdjust="spacingAndGlyphs">LEGADO</text>
+<path d="M40,158 L230,158 L300,196 L560,196 L560,204 L296,204 L226,166 L40,166Z" fill="var(--a)"/>
+<text x="40" y="200" font-family="Barlow Condensed" font-weight="800" font-style="italic" font-size="34" letter-spacing="6" fill="var(--a)">BMX RACING</text></svg></template>
+<template id="t3"><!-- Herencia: la L carga todo -->
+<svg viewBox="0 0 600 230">
+<text x="112" y="140" font-family="Archivo Black" font-size="132" fill="var(--m)" textLength="440" lengthAdjust="spacingAndGlyphs">EGADO</text>
+<path d="M50,44 L86,44 L86,150 L560,150 L560,180 L50,180Z" fill="var(--m)"/>
+<rect x="86" y="160" width="474" height="5" fill="var(--a)"/>
+<text x="560" y="218" text-anchor="end" font-family="Barlow" font-weight="700" font-size="30" letter-spacing="12" fill="var(--a)">BMX RACING</text></svg></template>
+<template id="t4"><!-- Rueda: la O es llanta -->
+<svg viewBox="0 0 600 230">
+<text x="40" y="150" font-family="Montserrat" font-weight="900" font-style="italic" font-size="140" fill="var(--m)" textLength="410" lengthAdjust="spacingAndGlyphs">LEGAD</text>
+<g transform="translate(500 101)"><circle r="40" fill="none" stroke="var(--a)" stroke-width="18"/><circle r="9" fill="var(--a)"/>
+<g stroke="var(--a)" stroke-width="4"><line x1="0" y1="-31" x2="0" y2="31"/><line x1="-31" y1="0" x2="31" y2="0"/><line x1="-22" y1="-22" x2="22" y2="22"/><line x1="-22" y1="22" x2="22" y2="-22"/></g></g>
+<text x="300" y="210" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="30" letter-spacing="15" fill="var(--a)">BMX RACING</text></svg></template>
+<template id="t5"><!-- Jersey: letra varsity con filo -->
+<svg viewBox="0 0 600 230"><g id="VAR"></g></svg></template>
+<template id="t6"><!-- Placa: letra ancha tecnica -->
+<svg viewBox="0 0 600 230"><g id="TEC"></g></svg></template>
+<script>
+const ops=[['t1','1 · Carrera','Condensada en itálica con 3 cortes de velocidad que atraviesan el final de la palabra.'],
+['t2','2 · Partidor','Letra alta y angosta; la línea dorada de abajo tiene el perfil de la rampa de salida.'],
+['t3','3 · Herencia','La L se alarga por debajo y "carga" toda la palabra: el legado que sostiene a los demás.'],
+['t4','4 · Rueda','La O de LEGADO es una llanta de BMX con rayos. Guiño sutil, se lee a la primera.'],
+['t5','5 · Jersey','Letra de equipo (varsity) con filo dorado, la de la propuesta de la estrella.'],
+['t6','6 · Placa','Letra ancha y técnica, la que salió con la placa de número. Limpia y moderna.']];
+const g=document.getElementById('g');let n=0;
+for(const [t,h,s] of ops){const c=document.createElement('div');c.className='op';
+ const tpl=document.getElementById(t).innerHTML;c.innerHTML=`<h3>${h}</h3><small>${s}</small><div class="row"><div class="l">${tpl}</div><div class="d">${tpl}</div></div>`;g.appendChild(c)}
+</script>
+<script src="extra.js"></script>
+</body></html>
