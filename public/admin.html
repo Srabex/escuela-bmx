@@ -126,13 +126,13 @@ details summary{cursor:pointer;font-weight:700;color:var(--soft);padding:8px 2px
   </section>
 
   <section id="t-espera" hidden>
-    <p class="meta" style="margin:0 0 10px;color:var(--soft)">Registros de centaurosbmxrace.com/registro. Al tocar <b>Inscribir</b> el niño pasa a Alumnos con sus datos y la cuota de su nivel.</p>
+    <p class="meta" style="margin:0 0 10px;color:var(--soft)">Registros de legadobmx.com/registro. Al tocar <b>Inscribir</b> el niño pasa a Alumnos con sus datos y la cuota de su nivel.</p>
     <div class="lista" id="lEspera"></div>
     <details id="dOtros"><summary id="sOtros"></summary><div class="lista" id="lOtros"></div></details>
   </section>
 
   <section id="t-encuesta" hidden>
-    <p class="meta" style="margin:0 0 10px;color:var(--soft)">Respuestas de <b>centaurosbmxrace.com/nombre</b>. Si alguien contestó dos veces se muestra su última respuesta.</p>
+    <p class="meta" style="margin:0 0 10px;color:var(--soft)">Respuestas de <b>legadobmx.com/nombre</b>. Si alguien contestó dos veces se muestra su última respuesta.</p>
     <div class="bar"><button class="btn" id="copiarEnc">Copiar todas (para Claude)</button><button class="btn ghost" id="ligaEnc">Copiar liga de la encuesta</button></div>
     <div class="lista" id="lEnc"></div>
   </section>
@@ -301,7 +301,7 @@ async function pEncuesta() {
   }
   const rs = ultimasEnc();
   $("nEnc").textContent = rs.length; $("nEnc").hidden = !rs.length;
-  if (!rs.length) { l.innerHTML = '<div class="vacio">Todavía nadie contesta. Manda la liga al grupo: centaurosbmxrace.com/nombre</div>'; return; }
+  if (!rs.length) { l.innerHTML = '<div class="vacio">Todavía nadie contesta. Manda la liga al grupo: legadobmx.com/nombre</div>'; return; }
   l.innerHTML = rs.map((r) => {
     const d = JSON.parse(r.respuestas || "{}");
     const filas = PREG.filter(([k]) => d[k] && valEnc(d[k])).map(([k, t]) => `<div style="margin-top:6px"><span class="meta">${esc(t)}</span><br>${esc(valEnc(d[k])).replace(/\n/g, "<br>")}</div>`).join("");
@@ -315,7 +315,7 @@ function textoEnc() {
   }).join("\n\n");
 }
 $("copiarEnc").onclick = async () => { if (!encuesta) await pEncuesta(); try { await navigator.clipboard.writeText(textoEnc()); toast("Copiado. Pégalo en el chat de Claude."); } catch { prompt("Copia esto:", textoEnc()); } };
-$("ligaEnc").onclick = async () => { try { await navigator.clipboard.writeText("https://centaurosbmxrace.com/nombre"); toast("Liga copiada"); } catch { prompt("Liga:", "https://centaurosbmxrace.com/nombre"); } };
+$("ligaEnc").onclick = async () => { try { await navigator.clipboard.writeText("https://legadobmx.com/nombre"); toast("Liga copiada"); } catch { prompt("Liga:", "https://legadobmx.com/nombre"); } };
 
 function pCobranza() {
   const aviso = $("avisoInicio");

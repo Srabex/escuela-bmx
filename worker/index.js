@@ -1,7 +1,9 @@
 // Legado BMX Racing (antes Centauros BMX Race): sitio estático + lista de espera en D1 + panel /admin.
 import { atenderAdmin } from "./admin.js";
 
-const DOMINIO = "centaurosbmxrace.com";
+const DOMINIO = "legadobmx.com";
+// Dominios viejos o alternos que se redirigen al principal (solo GET/HEAD; los POST se atienden igual).
+const REDIRIGIR = new Set(["www.legadobmx.com", "centaurosbmxrace.com", "www.centaurosbmxrace.com"]);
 
 export const ESQUEMA = `CREATE TABLE IF NOT EXISTS registros (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -101,7 +103,7 @@ async function registrar(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === "www." + DOMINIO) {
+    if (REDIRIGIR.has(url.hostname) && (request.method === "GET" || request.method === "HEAD")) {
       url.hostname = DOMINIO;
       return Response.redirect(url.toString(), 301);
     }
