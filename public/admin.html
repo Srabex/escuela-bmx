@@ -127,6 +127,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--soft);padding:8px 2px
 
   <section id="t-espera" hidden>
     <p class="meta" style="margin:0 0 10px;color:var(--soft)">Registros de legadobmx.com/registro. Al tocar <b>Inscribir</b> el niño pasa a Alumnos con sus datos y la cuota de su nivel.</p>
+    <div class="bar"><button class="btn" id="copiarEspera">Copiar lista para WhatsApp</button><button class="btn ghost" id="compartirEspera" hidden>Compartir…</button></div>
     <div class="lista" id="lEspera"></div>
     <details id="dOtros"><summary id="sOtros"></summary><div class="lista" id="lOtros"></div></details>
   </section>
@@ -365,6 +366,25 @@ function pEspera() {
   $("sOtros").textContent = `Inscritos y descartados (${otros.length})`;
   $("lOtros").innerHTML = otros.map((r) => tarjeta(r, false)).join("");
 }
+
+function textoEspera() {
+  const vivos = D.registros.filter((r) => r.estado === "espera" || r.estado === "contactado").slice().sort((a, b) => (a.creado || "").localeCompare(b.creado || "") || a.id - b.id);
+  const fam = new Map();
+  vivos.forEach((r) => { const k = (r.telefono || "").replace(/\D/g, "") || r.tutor; if (!fam.has(k)) fam.set(k, []); fam.get(k).push(r); });
+  const hoy = new Date().toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
+  let t = `*Lista de espera · Legado BMX Racing*\nAl ${hoy} · ${fam.size} familia${fam.size === 1 ? "" : "s"} · ${vivos.length} alumno${vivos.length === 1 ? "" : "s"}\n(en orden de registro)\n`;
+  let n = 0;
+  fam.forEach((rs, tel) => {
+    const f = rs[0]; n++;
+    const est = rs.some((r) => r.estado === "contactado") ? "✅ Contactado" : "🆕 Por contactar";
+    t += `\n${n}. *${f.tutor}*${f.parentesco ? " (" + f.parentesco.toLowerCase() + ")" : ""} · ${est}\n`;
+    if (/^\d{10,}$/.test(tel)) t += `   📱 wa.me/${tel.length === 10 ? "52" + tel : tel}\n`;
+    rs.forEach((r) => { t += `   • ${r.alumno} · ${r.edad ? r.edad + " años · " : ""}${(r.nivel || "Nivel por evaluar").split(" (")[0]}${r.comentarios ? " · " + r.comentarios : ""}\n`; });
+  });
+  return t + `\nRegistro: legadobmx.com/registro`;
+}
+$("copiarEspera").onclick = async () => { const t = textoEspera(); try { await navigator.clipboard.writeText(t); toast("Lista copiada. Pégala en WhatsApp."); } catch { prompt("Copia esto:", t); } };
+if (navigator.share) { $("compartirEspera").hidden = false; $("compartirEspera").onclick = () => navigator.share({ text: textoEspera() }).catch(() => {}); }
 
 function pPagos() {
   const l = D.pagos.filter((p) => (p.fecha || "").slice(0, 7) === mes);
