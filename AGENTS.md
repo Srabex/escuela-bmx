@@ -19,7 +19,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 ## Lista de espera (28 nov 2026)
 
 - Página `/registro` (`public/registro.html`): alumno (nombre completo, edad, nivel, experiencia, bici y casco) y tutor (nombre completo, parentesco, WhatsApp, correo opcional, cómo se enteró, comentarios) + casilla de aviso de datos. Guarda en D1 `centaurosbmx` (ID eef98d17-339a-4c97-a0d2-0cfbc5d32e59), tabla `registros` (se crea sola; `estado` = 'espera'). Worker `worker/index.js` (`/api/registro`, redirige www → raíz). Botón en `#inscripcion` de la portada.
-- Los registros se ven y se inscriben en el panel `/admin` (pestaña Lista de espera). `estado`: espera, contactado, inscrito, descartado.
+- Los registros se ven y se inscriben en el panel `/admin` (pestaña Lista de espera). `estado`: espera, contactado, inscrito, descartado. Botón **Copiar lista para WhatsApp** (`textoEspera()` en `admin.html`: familias agrupadas por teléfono, orden de registro, liga wa.me, solo espera/contactado) y **Compartir…** en celular (navigator.share) (17 dic 2026).
 
 ## Panel administrativo `/admin` (28 nov 2026)
 
