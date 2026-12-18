@@ -127,7 +127,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--soft);padding:8px 2px
 
   <section id="t-espera" hidden>
     <p class="meta" style="margin:0 0 10px;color:var(--soft)">Registros de legadobmx.com/registro. Al tocar <b>Inscribir</b> el niño pasa a Alumnos con sus datos y la cuota de su nivel.</p>
-    <div class="bar"><button class="btn" id="copiarEspera">Copiar lista para WhatsApp</button><button class="btn ghost" id="compartirEspera" hidden>Compartir…</button></div>
+    <div class="bar"><button class="btn" id="copiarEspera">Copiar lista para WhatsApp</button><button class="btn ghost" id="compartirEspera" hidden>Compartir…</button><button class="btn ghost" id="imgEspera">Imagen</button><button class="btn ghost" id="pdfEspera">PDF</button></div>
     <div class="lista" id="lEspera"></div>
     <details id="dOtros"><summary id="sOtros"></summary><div class="lista" id="lOtros"></div></details>
   </section>
@@ -367,22 +367,85 @@ function pEspera() {
   $("lOtros").innerHTML = otros.map((r) => tarjeta(r, false)).join("");
 }
 
-function textoEspera() {
+function familiasEspera() {
   const vivos = D.registros.filter((r) => r.estado === "espera" || r.estado === "contactado").slice().sort((a, b) => (a.creado || "").localeCompare(b.creado || "") || a.id - b.id);
   const fam = new Map();
   vivos.forEach((r) => { const k = (r.telefono || "").replace(/\D/g, "") || r.tutor; if (!fam.has(k)) fam.set(k, []); fam.get(k).push(r); });
-  const hoy = new Date().toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
-  let t = `*Lista de espera · Legado BMX Racing*\nAl ${hoy} · ${fam.size} familia${fam.size === 1 ? "" : "s"} · ${vivos.length} alumno${vivos.length === 1 ? "" : "s"}\n(en orden de registro)\n`;
-  let n = 0;
-  fam.forEach((rs, tel) => {
-    const f = rs[0]; n++;
-    const est = rs.some((r) => r.estado === "contactado") ? "✅ Contactado" : "🆕 Por contactar";
-    t += `\n${n}. *${f.tutor}*${f.parentesco ? " (" + f.parentesco.toLowerCase() + ")" : ""} · ${est}\n`;
+  return { vivos, fams: [...fam.entries()].map(([tel, rs]) => ({ tel, rs, f: rs[0], contactado: rs.some((r) => r.estado === "contactado") })) };
+}
+const telBonito = (t) => (t.length === 10 ? `${t.slice(0, 3)} ${t.slice(3, 6)} ${t.slice(6)}` : t);
+const nivelCorto = (n) => (n || "Nivel por evaluar").split(" (")[0];
+const hoyTxt = () => new Date().toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+function textoEspera() {
+  const { vivos, fams } = familiasEspera();
+  let t = `*Lista de espera · Legado BMX Racing*\nAl ${hoyTxt()} · ${fams.length} familia${fams.length === 1 ? "" : "s"} · ${vivos.length} alumno${vivos.length === 1 ? "" : "s"}\n(en orden de registro)\n`;
+  fams.forEach(({ tel, rs, f, contactado }, i) => {
+    t += `\n${i + 1}. *${f.tutor}*${f.parentesco ? " (" + f.parentesco.toLowerCase() + ")" : ""} · ${contactado ? "✅ Contactado" : "🆕 Por contactar"}\n`;
     if (/^\d{10,}$/.test(tel)) t += `   📱 wa.me/${tel.length === 10 ? "52" + tel : tel}\n`;
-    rs.forEach((r) => { t += `   • ${r.alumno} · ${r.edad ? r.edad + " años · " : ""}${(r.nivel || "Nivel por evaluar").split(" (")[0]}${r.comentarios ? " · " + r.comentarios : ""}\n`; });
+    rs.forEach((r) => { t += `   • ${r.alumno} · ${r.edad ? r.edad + " años · " : ""}${nivelCorto(r.nivel)}${r.comentarios ? " · " + r.comentarios : ""}\n`; });
   });
   return t + `\nRegistro: legadobmx.com/registro`;
 }
+async function imagenEspera() {
+  const { vivos, fams } = familiasEspera();
+  await Promise.all(['900 italic 60px "Barlow Condensed"', '800 italic 30px "Barlow Condensed"', '600 32px Barlow', '400 26px Barlow', 'italic 400 24px Barlow'].map((f) => document.fonts.load(f)));
+  const logo = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "/img/logo.svg?v=2"; });
+  const W = 1080, P = 60, CW = W - 2 * P, G = "#C9A35B";
+  const cv = document.createElement("canvas"), c = cv.getContext("2d");
+  const wrap = (txt, font, maxW) => { c.font = font; const out = []; let l = ""; for (const w of String(txt).split(" ")) { const tt = l ? l + " " + w : w; if (c.measureText(tt).width > maxW && l) { out.push(l); l = w; } else l = tt; } if (l) out.push(l); return out; };
+  const draw = (paint) => {
+    let y = P;
+    if (logo) { const lw = 440, lh = lw * 124 / 500; if (paint) c.drawImage(logo, P, y, lw, lh); y += lh + 40; }
+    if (paint) { c.fillStyle = "#fff"; c.font = '900 italic 60px "Barlow Condensed"'; c.fillText("LISTA DE ESPERA", P, y + 52); c.fillStyle = G; c.fillRect(P, y + 66, 90, 6); }
+    y += 96;
+    if (paint) { c.fillStyle = "#d9d4c9"; c.font = "400 26px Barlow"; c.fillText(`Al ${hoyTxt()} · ${fams.length} familia${fams.length === 1 ? "" : "s"} · ${vivos.length} alumno${vivos.length === 1 ? "" : "s"} · en orden de registro`, P, y + 26); }
+    y += 56;
+    fams.forEach(({ tel, rs, f, contactado }, i) => {
+      const lines = [];
+      rs.forEach((r) => { lines.push({ t: `${r.alumno} · ${r.edad ? r.edad + " años · " : ""}${nivelCorto(r.nivel)}`, font: "400 26px Barlow", col: "#f2efe8", dot: true }); if (r.comentarios) wrap(`“${r.comentarios}”`, "italic 400 24px Barlow", CW - 150).forEach((l) => lines.push({ t: l, font: "italic 400 24px Barlow", col: "#a9a49a" })); });
+      const h = 28 + 40 + 36 + lines.length * 36 + 22;
+      if (paint) {
+        c.fillStyle = "#1f2023"; c.beginPath(); c.roundRect(P, y, CW, h, 16); c.fill();
+        c.fillStyle = G; c.beginPath(); c.arc(P + 52, y + 50, 28, 0, 7); c.fill();
+        c.fillStyle = "#151618"; c.font = '800 italic 30px "Barlow Condensed"'; c.textAlign = "center"; c.fillText(String(i + 1), P + 52, y + 61); c.textAlign = "left";
+        const x = P + 104;
+        c.fillStyle = "#fff"; c.font = "600 32px Barlow"; c.fillText(f.tutor + (f.parentesco ? ` (${f.parentesco.toLowerCase()})` : ""), x, y + 60, CW - 330);
+        const pill = contactado ? "CONTACTADO" : "POR CONTACTAR"; c.font = '800 italic 22px "Barlow Condensed"'; const pw = c.measureText(pill).width + 28;
+        c.fillStyle = contactado ? "#2E7D4F" : G; c.beginPath(); c.roundRect(P + CW - pw - 24, y + 32, pw, 36, 18); c.fill();
+        c.fillStyle = contactado ? "#fff" : "#151618"; c.fillText(pill, P + CW - pw - 10, y + 58);
+        c.fillStyle = G; c.font = "600 26px Barlow"; c.fillText("WhatsApp " + telBonito(tel), x, y + 100);
+        let ly = y + 100 + 36; lines.forEach((l) => { c.fillStyle = l.col; c.font = l.font; c.fillText((l.dot ? "•  " : "    ") + l.t, x, ly, CW - 130); ly += 36; });
+      }
+      y += h + 18;
+    });
+    y += 16;
+    if (paint) { c.fillStyle = G; c.fillRect(P, y, CW, 2); c.font = '800 italic 30px "Barlow Condensed"'; c.fillText("APARTA SU LUGAR · LEGADOBMX.COM/REGISTRO", P, y + 52); }
+    return y + 52 + P;
+  };
+  cv.width = W; cv.height = Math.ceil(draw(false)); c.fillStyle = "#151618"; c.fillRect(0, 0, W, cv.height); draw(true);
+  return new Promise((ok) => cv.toBlob(ok, "image/png"));
+}
+$("imgEspera").onclick = async () => {
+  const blob = await imagenEspera(); const nombre = `Lista-de-espera-Legado-${new Date().toISOString().slice(0, 10)}.png`;
+  const file = new File([blob], nombre, { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; a.click(); toast("Imagen descargada");
+};
+$("pdfEspera").onclick = () => {
+  const { vivos, fams } = familiasEspera();
+  const w = window.open("", "_blank"); if (!w) { toast("Permite ventanas emergentes para generar el PDF"); return; }
+  const filas = fams.map(({ tel, rs, f, contactado }, i) => `<div class="fam"><div class="n">${i + 1}</div><div class="d"><div class="t"><b>${esc(f.tutor)}</b>${f.parentesco ? ` (${esc(f.parentesco.toLowerCase())})` : ""}<span class="p ${contactado ? "ok" : ""}">${contactado ? "Contactado" : "Por contactar"}</span></div><div class="w">WhatsApp ${esc(telBonito(tel))}</div>${rs.map((r) => `<div class="k">• ${esc(r.alumno)} · ${r.edad ? r.edad + " años · " : ""}${esc(nivelCorto(r.nivel))}${r.comentarios ? `<i> — “${esc(r.comentarios)}”</i>` : ""}</div>`).join("")}</div></div>`).join("");
+  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Lista de espera · Legado BMX Racing</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow:wght@400;600&display=swap" rel="stylesheet"><style>
+@page{size:letter;margin:12mm}body{font:13px/1.4 Barlow,sans-serif;color:#151618;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hd{background:#151618;color:#fff;padding:18px 22px;border-radius:10px;display:flex;align-items:center;justify-content:space-between}.hd img{height:54px}
+.hd h1{font:900 italic 30px "Barlow Condensed";text-transform:uppercase;margin:0;text-align:right}.hd small{display:block;color:#C9A35B;font:600 13px Barlow;text-transform:none}
+.fam{display:flex;gap:14px;border-bottom:1px solid #e3ded4;padding:12px 4px;break-inside:avoid}.n{flex:none;width:30px;height:30px;border-radius:50%;background:#C9A35B;font:800 italic 18px "Barlow Condensed";display:grid;place-items:center}
+.d{flex:1}.t{font-size:15px}.p{float:right;font:800 italic 12px "Barlow Condensed";text-transform:uppercase;background:#C9A35B;padding:3px 10px;border-radius:10px}.p.ok{background:#2E7D4F;color:#fff}
+.w{color:#8a6a2c;font-weight:600}.k{margin-top:2px}.k i{color:#777}.ft{margin-top:14px;font:800 italic 16px "Barlow Condensed";text-transform:uppercase;color:#8a6a2c}</style></head><body>
+<div class="hd"><img src="${location.origin}/img/logo.svg?v=2"><h1>Lista de espera<small>Al ${hoyTxt()} · ${fams.length} familias · ${vivos.length} alumnos · en orden de registro</small></h1></div>${filas || "<p>No hay nadie en lista de espera.</p>"}<div class="ft">Aparta su lugar · legadobmx.com/registro</div>
+<script>document.fonts.ready.then(()=>setTimeout(()=>print(),400))<\/script></body></html>`);
+  w.document.close();
+};
 $("copiarEspera").onclick = async () => { const t = textoEspera(); try { await navigator.clipboard.writeText(t); toast("Lista copiada. Pégala en WhatsApp."); } catch { prompt("Copia esto:", t); } };
 if (navigator.share) { $("compartirEspera").hidden = false; $("compartirEspera").onclick = () => navigator.share({ text: textoEspera() }).catch(() => {}); }
 
