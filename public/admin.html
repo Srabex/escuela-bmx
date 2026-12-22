@@ -53,6 +53,7 @@ textarea{min-height:76px;resize:vertical}
 .item .meta{font-size:14px;color:var(--soft)}
 .item .acc{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
 .item.clic{cursor:pointer}
+.sub{font:800 italic 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:18px 0 8px}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
 .pill.ok{background:var(--okbg);color:var(--ok)}
 .pill.parcial{background:var(--warnbg);color:var(--warn)}
@@ -101,7 +102,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--soft);padding:8px 2px
     <button role="tab" data-tab="alumnos">Alumnos</button>
     <button role="tab" data-tab="espera">Lista de espera <span class="n" id="nEspera" hidden></span></button>
     <button role="tab" data-tab="pagos">Pagos del mes</button>
-    <button role="tab" data-tab="encuesta">Encuesta nombre <span class="n" id="nEnc" hidden></span></button>
+    <button role="tab" data-tab="autoriz">Autorizaciones <span class="n" id="nAut" hidden></span></button>
   </div>
 
   <div id="cargando" class="cargando">Cargando…</div>
@@ -132,10 +133,14 @@ details summary{cursor:pointer;font-weight:700;color:var(--soft);padding:8px 2px
     <details id="dOtros"><summary id="sOtros"></summary><div class="lista" id="lOtros"></div></details>
   </section>
 
-  <section id="t-encuesta" hidden>
-    <p class="meta" style="margin:0 0 10px;color:var(--soft)">Respuestas de <b>legadobmx.com/nombre</b>. Si alguien contestó dos veces se muestra su última respuesta.</p>
-    <div class="bar"><button class="btn" id="copiarEnc">Copiar todas (para Claude)</button><button class="btn ghost" id="ligaEnc">Copiar liga de la encuesta</button></div>
-    <div class="lista" id="lEnc"></div>
+  <section id="t-autoriz" hidden>
+    <p class="meta" style="margin:0 0 10px;color:var(--soft)">Permisos de uso de imagen firmados en <b>legadobmx.com/autorizacion</b>. Antes de publicar una foto o video, revisa aquí qué eligió cada familia.</p>
+    <div class="bar"><button class="btn" id="copiarAut">Copiar resumen (quién puede salir)</button><button class="btn ghost" id="ligaAut">Copiar liga para papás</button></div>
+    <h3 class="sub" id="hFaltan"></h3>
+    <div class="lista" id="lFaltan"></div>
+    <h3 class="sub" id="hFirmadas"></h3>
+    <div class="lista" id="lAut"></div>
+    <details id="dCan" hidden><summary id="sCan"></summary><div class="lista" id="lCan"></div></details>
   </section>
 
   <section id="t-pagos" hidden>
@@ -274,49 +279,71 @@ function pintar() {
   $("nEspera").textContent = espera.filter((r) => r.estado === "espera").length;
   $("nEspera").hidden = !espera.some((r) => r.estado === "espera");
   document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
-  ["cobranza", "alumnos", "espera", "pagos", "encuesta"].forEach((t) => ($("t-" + t).hidden = t !== tab));
-  ({ cobranza: pCobranza, alumnos: pAlumnos, espera: pEspera, pagos: pPagos, encuesta: pEncuesta })[tab]();
+  ["cobranza", "alumnos", "espera", "pagos", "autoriz"].forEach((t) => ($("t-" + t).hidden = t !== tab));
+  ({ cobranza: pCobranza, alumnos: pAlumnos, espera: pEspera, pagos: pPagos, autoriz: pAutoriz })[tab]();
 }
 
-// ---------- Encuesta del nombre ----------
-const PREG = [
-  ["publico", "1. ¿A quién debe gustarle primero?"], ["personalidad", "2. Personalidad"], ["personalidad_otra", "2. Otras palabras"],
-  ["referencias", "3. Equipos/marcas que le gustan"], ["idioma", "4. Idioma"], ["palabras", "5. Una o dos palabras"],
-  ["chihuahua", "6. ¿Que se sienta de Chihuahua?"], ["tipo", "7. Tipo de nombre"], ["conservar", "8. Conservar de Centauros"],
-  ["gentilicio", "9. Los alumnos son los…"], ["grito", "10. Grito en la pista"], ["diferencia", "11. Qué hace diferente a la escuela"],
-  ["propuestas", "12. Nombres que propone"],
-];
-let encuesta = null;
-function ultimasEnc() {
-  const vistos = new Set(), out = [];
-  for (const r of encuesta || []) { const k = r.nombre.trim().toLowerCase(); if (vistos.has(k)) continue; vistos.add(k); out.push(r); }
+// ---------- Autorizaciones de uso de imagen ----------
+const LIGA_AUT = "https://legadobmx.com/autorizacion";
+const OPC_AUT = { todas: ["Individual y en grupo", "ok"], grupo: ["Solo en grupo", "parcial"], no: ["No autoriza", "debe"] };
+let auts = null;
+const normNom = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-zñ ]/g, " ").split(/\s+/).filter(Boolean);
+const claveNom = (s) => normNom(s).slice(0, 2).join(" ");
+function vigentes() { const m = new Map(); for (const a of auts || []) if (!a.cancelada && !m.has(claveNom(a.alumno))) m.set(claveNom(a.alumno), a); return m; }
+function faltantes() {
+  const v = vigentes(), vistos = new Set(), out = [];
+  const add = (nombre, tutor, tel, origen) => { const k = claveNom(nombre); if (!k || v.has(k) || vistos.has(k)) return; vistos.add(k); out.push({ nombre, tutor, tel: String(tel || "").replace(/\D/g, "").slice(-10), origen }); };
+  activos().forEach((a) => add(a.nombre, a.tutor, a.telefono, "Alumno"));
+  D.registros.filter((r) => r.estado === "espera" || r.estado === "contactado").forEach((r) => add(r.alumno, r.tutor, r.telefono, "Lista de espera"));
   return out;
 }
-const valEnc = (v) => Array.isArray(v) ? v.join(", ") : (v ?? "");
-async function pEncuesta() {
-  const l = $("lEnc");
-  if (!encuesta) {
-    l.innerHTML = '<div class="cargando">Cargando respuestas…</div>';
-    try { const r = await fetch("/api/admin/encuesta-nombre", { cache: "no-store" }); const j = await r.json(); encuesta = j.respuestas || []; }
-    catch { l.innerHTML = '<div class="vacio">No pude cargar las respuestas.</div>'; return; }
+function msgAut(f) {
+  const pila = (f.tutor || "").trim().split(/\s+/)[0] || "";
+  return `¡Hola${pila ? " " + pila : ""}! 👋 Te escribimos de Legado BMX Racing. Para poder compartir fotos y videos de ${f.nombre.trim().split(/\s+/)[0]} en nuestras redes, necesitamos tu autorización. Se firma en línea en 2 minutos y tú eliges qué sí y qué no: ${LIGA_AUT} ¡Gracias! 🏁`;
+}
+async function pAutoriz() {
+  const l = $("lAut");
+  if (!auts) {
+    l.innerHTML = '<div class="cargando">Cargando autorizaciones…</div>';
+    try { auts = (await api("/autorizaciones")).autorizaciones || []; } catch { l.innerHTML = '<div class="vacio">No pude cargar las autorizaciones.</div>'; return; }
   }
-  const rs = ultimasEnc();
-  $("nEnc").textContent = rs.length; $("nEnc").hidden = !rs.length;
-  if (!rs.length) { l.innerHTML = '<div class="vacio">Todavía nadie contesta. Manda la liga al grupo: legadobmx.com/nombre</div>'; return; }
-  l.innerHTML = rs.map((r) => {
-    const d = JSON.parse(r.respuestas || "{}");
-    const filas = PREG.filter(([k]) => d[k] && valEnc(d[k])).map(([k, t]) => `<div style="margin-top:6px"><span class="meta">${esc(t)}</span><br>${esc(valEnc(d[k])).replace(/\n/g, "<br>")}</div>`).join("");
-    return `<details class="item" style="display:block"><summary style="cursor:pointer"><b>${esc(r.nombre)}</b> <span class="meta">${esc(r.rol || "")} · ${esc((r.creado || "").slice(0, 16))}</span>${d.propuestas ? `<div class="meta">Propone: ${esc(valEnc(d.propuestas)).replace(/\n/g, ", ")}</div>` : ""}</summary>${filas}</details>`;
-  }).join("");
+  const vig = auts.filter((a) => !a.cancelada), can = auts.filter((a) => a.cancelada), fal = faltantes();
+  $("nAut").textContent = fal.length; $("nAut").hidden = !fal.length;
+  $("hFaltan").textContent = fal.length ? `Faltan por firmar (${fal.length})` : "Todos los alumnos y la lista de espera ya firmaron ✅";
+  $("lFaltan").innerHTML = fal.map((f) => `<div class="item"><div><b>${esc(f.nombre)}</b><div class="meta">${esc(f.origen)}${f.tutor ? " · " + esc(f.tutor) : ""}${f.tel ? " · " + telBonito(f.tel) : ""}</div></div>
+    ${f.tel ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/52${f.tel}?text=${encodeURIComponent(msgAut(f))}">Pedir por WhatsApp</a>` : ""}</div>`).join("");
+  $("hFirmadas").textContent = `Firmadas (${vig.length})`;
+  l.innerHTML = vig.length ? vig.map(itemAut).join("") : '<div class="vacio">Todavía nadie firma. Manda la liga a los papás.</div>';
+  $("dCan").hidden = !can.length; $("sCan").textContent = `Canceladas (${can.length})`; $("lCan").innerHTML = can.map(itemAut).join("");
 }
-function textoEnc() {
-  return "Respuestas de la encuesta del nombre de la escuela de BMX (" + ultimasEnc().length + " personas):\n\n" + ultimasEnc().map((r) => {
-    const d = JSON.parse(r.respuestas || "{}");
-    return "### " + r.nombre + (r.rol ? " (" + r.rol + ")" : "") + "\n" + PREG.filter(([k]) => d[k] && valEnc(d[k])).map(([k, t]) => "- " + t + ": " + valEnc(d[k]).replace(/\n/g, " / ")).join("\n");
-  }).join("\n\n");
+function itemAut(a) {
+  const [txt, cls] = OPC_AUT[a.opcion] || [a.opcion, "gris"];
+  const nom = a.opcion === "no" ? "" : a.nombre_pub === "pila" ? " · Nombre de pila sí" : " · Sin nombre";
+  const fecha = new Date((a.creado || "").replace(" ", "T") + "Z").toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
+  return `<div class="item"><div><b>${esc(a.alumno)}</b>${a.edad ? ` <span class="meta">${a.edad} años</span>` : ""}<br><span class="pill ${a.cancelada ? "gris" : cls}">${a.cancelada ? "Cancelada " + esc(a.cancelada) : esc(txt)}</span><span class="meta">${esc(nom)}</span>
+    <div class="meta">Firmó ${esc(a.tutor)} (${esc(a.parentesco || "")}) · ${telBonito(a.telefono || "")} · ${esc(fecha)} · ${esc(a.folio)}</div></div>
+    <div style="display:grid;gap:6px"><button class="btn ghost" data-firma="${a.id}">Ver firma</button><button class="btn ghost" data-cancelaut="${a.id}" data-deshacer="${a.cancelada ? 1 : ""}">${a.cancelada ? "Reactivar" : "Cancelar"}</button></div></div>`;
 }
-$("copiarEnc").onclick = async () => { if (!encuesta) await pEncuesta(); try { await navigator.clipboard.writeText(textoEnc()); toast("Copiado. Pégalo en el chat de Claude."); } catch { prompt("Copia esto:", textoEnc()); } };
-$("ligaEnc").onclick = async () => { try { await navigator.clipboard.writeText("https://legadobmx.com/nombre"); toast("Liga copiada"); } catch { prompt("Liga:", "https://legadobmx.com/nombre"); } };
+function textoAut() {
+  const vig = auts.filter((a) => !a.cancelada);
+  const grupo = (o) => vig.filter((a) => a.opcion === o).map((a) => "• " + a.alumno + (o !== "no" ? (a.nombre_pub === "pila" ? " (nombre de pila sí)" : " (sin nombre)") : "")).join("\n") || "• Nadie";
+  const fal = faltantes();
+  return `*Uso de imagen · Legado BMX Racing* (al ${hoyTxt()})\n\n✅ *Pueden salir solos o en grupo:*\n${grupo("todas")}\n\n👥 *Solo en grupo (no como persona principal):*\n${grupo("grupo")}\n\n⛔ *No publicar:*\n${grupo("no")}` +
+    (fal.length ? `\n\n⏳ *Sin autorización todavía (no publicar):*\n${fal.map((f) => "• " + f.nombre).join("\n")}` : "") + `\n\nNunca apellidos, escuela ni datos para localizarlos.`;
+}
+$("copiarAut").onclick = async () => { if (!auts) await pAutoriz(); const t = textoAut(); try { await navigator.clipboard.writeText(t); toast("Resumen copiado"); } catch { prompt("Copia esto:", t); } };
+$("ligaAut").onclick = async () => { try { await navigator.clipboard.writeText(LIGA_AUT); toast("Liga copiada"); } catch { prompt("Liga:", LIGA_AUT); } };
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-firma],[data-cancelaut]"); if (!t) return;
+  if (t.dataset.firma) {
+    try { const j = await api("/autorizacion/firma?id=" + t.dataset.firma); const w = open("", "_blank"); w.document.write(`<title>Firma</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#eee"><img src="${j.firma}" style="max-width:95vw;background:#fff;border:1px solid #ccc">`); }
+    catch (er) { toast(er.message); } return;
+  }
+  const a = auts.find((x) => x.id === +t.dataset.cancelaut); if (!a) return;
+  const deshacer = !!t.dataset.deshacer;
+  if (!deshacer && !confirm(`¿Cancelar la autorización de ${a.alumno}? Úsalo cuando el papá o la mamá lo pida.`)) return;
+  try { await api("/autorizacion/cancelar", { id: a.id, deshacer }); auts = null; pAutoriz(); toast(deshacer ? "Reactivada" : "Cancelada"); } catch (er) { toast(er.message); }
+});
 
 function pCobranza() {
   const aviso = $("avisoInicio");

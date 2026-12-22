@@ -1,3 +1,5 @@
+import { ESQUEMA_AUTORIZACION } from "./autorizacion.js";
+
 // Panel administrativo de Legado BMX Racing (antes Centauros): alumnos, tutores, niveles y pagos.
 // Protegido con Cloudflare Access (team asesorsebas). El Worker vuelve a verificar
 // el token de Access y que el correo esté en ADMIN_EMAILS. Si falta la
@@ -172,7 +174,7 @@ export async function atenderAdmin(request, env, url, esquemaRegistros) {
   const ruta = url.pathname.replace("/api/admin", "");
   let d = {};
   if (request.method === "POST") { try { d = await request.json(); } catch { return json({ ok: false, error: "Datos inválidos." }, 400); } }
-  else if (ruta !== "/datos" && ruta !== "/encuesta-nombre") return json({ ok: false }, 405);
+  else if (ruta !== "/datos" && ruta !== "/encuesta-nombre" && ruta !== "/autorizaciones" && ruta !== "/autorizacion/firma") return json({ ok: false }, 405);
 
   if (ruta === "/encuesta-nombre") {
     await db.prepare(`CREATE TABLE IF NOT EXISTS encuesta_nombre (
@@ -180,6 +182,26 @@ export async function atenderAdmin(request, env, url, esquemaRegistros) {
       nombre TEXT NOT NULL, rol TEXT, respuestas TEXT NOT NULL)`).run();
     const r = await db.prepare("SELECT * FROM encuesta_nombre ORDER BY id DESC").all();
     return json({ ok: true, respuestas: r.results });
+  }
+
+  if (ruta === "/autorizaciones") {
+    await db.prepare(ESQUEMA_AUTORIZACION).run();
+    const r = await db.prepare("SELECT id, creado, folio, tutor, parentesco, telefono, correo, alumno, edad, opcion, nombre_pub, version, ip, cancelada, cancelada_por FROM autorizaciones ORDER BY id DESC").all();
+    return json({ ok: true, autorizaciones: r.results });
+  }
+
+  if (ruta === "/autorizacion/firma") {
+    await db.prepare(ESQUEMA_AUTORIZACION).run();
+    const r = await db.prepare("SELECT firma FROM autorizaciones WHERE id=?").bind(entero(url.searchParams.get("id"))).first();
+    return json({ ok: !!r, firma: r ? r.firma : null });
+  }
+
+  if (ruta === "/autorizacion/cancelar") {
+    await db.prepare(ESQUEMA_AUTORIZACION).run();
+    const quitar = d.deshacer === true;
+    await db.prepare("UPDATE autorizaciones SET cancelada=?, cancelada_por=? WHERE id=?")
+      .bind(quitar ? null : new Date().toISOString().slice(0, 10), quitar ? null : correo, entero(d.id)).run();
+    return json({ ok: true });
   }
 
   if (ruta === "/datos") {
