@@ -54,7 +54,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 - Entrenador principal: **Fabián** (corredor de BMX). Auxiliares sin nombre todavía (Carlos Luis Mateo no ha confirmado: no ponerlo).
 - Ya tienen sensores y ProGate.
 - Gimnasio, nutriólogo y psicólogo deportivo: ideas de Jorge, sin convenio todavía (marcados como pendiente).
-- WhatsApp de prueba: el de Sebas, 614 235 5166 (`WA` en el script). Mensajes empiezan "Hola, vengo de la página de Centauros BMX Race." Ya cambiado a "Hola, vengo de centaurosbmxrace.com".
+- WhatsApp oficial de la escuela (21 dic 2026): el de **Jorge Acosta, 614 211 4804** (`WA` en index.html, registro.html y autorizacion.html; también el texto del pie). Antes era el de Sebas (614 235 5166). Sebas apoya, pero los mensajes y comunicados le llegan a Jorge. Mensajes empiezan "Hola, vengo de la página de Centauros BMX Race." Ya cambiado a "Hola, vengo de centaurosbmxrace.com".
 
 ## Tono y mensaje
 
