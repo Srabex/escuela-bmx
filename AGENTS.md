@@ -1,6 +1,6 @@
 # Legado BMX Racing (escuela de BMX, antes Centauros BMX Race)
 
-Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas lleva administración, programa y plataforma. **Independiente de BMX Mentors (plataforma de Nacho Cattana): no mezclar.** Nacho solo aparece como invitado ocasional a clínicas (sin nombre en el sitio por ahora).
+Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas lleva administración, programa y plataforma. **Independiente de BMX Mentors (plataforma de Nacho Cattana): no mezclar.** Nacho Cattana aparece en la página como **Asesor de metodología** (30 dic 2026, en `#entrenadores` debajo de Fabián, foto `img/nacho.webp` tomada de la landing de BMX Mentor; datos de su bio de bmxmentor.com).
 
 ## Estado (23 nov 2026)
 
