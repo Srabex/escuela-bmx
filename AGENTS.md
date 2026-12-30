@@ -48,7 +48,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 ## Datos confirmados
 
 - Sedes: pista **La Cantera** (Parque Extremo La Cantera) y **ciclopista de la Ciudad Deportiva**. Bowl: lugar pendiente.
-- Horario: martes y jueves 6:00 pm pista; miércoles 6:00 pm ciclopista; sábado 9:00 am bowl. Semillero martes y jueves (hora pendiente).
+- Horario: martes y jueves 6:00 pm pista; miércoles 6:00 pm ciclopista; sábado 9:00 am bowl. Semillero martes y jueves 5:00 pm (30 dic 2026).
 - Edades: Semillero de 3–4 a 6 años con bici de balance (strider); de 6 en adelante, ya con pedales, entrenan con los demás. Después del Semillero hay 2 niveles: Nivel 1 = principiante e intermedio; Nivel 2 = experto.
 - Precios tentativos: Semillero $1,200/mes; demás $1,000/mes. Inscripción y clase muestra pendientes.
 - Entrenador principal: **Fabián** (corredor de BMX). Auxiliares sin nombre todavía (Carlos Luis Mateo no ha confirmado: no ponerlo).
