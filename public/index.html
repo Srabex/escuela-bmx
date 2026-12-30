@@ -171,6 +171,14 @@ footer .brand{color:#fff;margin-bottom:12px}
 .sbtn i{font:800 italic 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;font-style:italic;color:#C9A35B}
 .sbtn.ig svg{color:#E1306C}.sbtn.fb svg{color:#4C8DF6}
 .hredes{display:flex;gap:6px;margin-left:8px}.hredes a{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;color:#C9A35B;border:1px solid #3a3c41}.hredes a:hover{color:#fff;border-color:#C9A35B}
+.hredes{position:relative;align-items:center}
+.hshare{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:8px;background:#C9A35B;color:#151618;border:0;font:800 italic 16px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.hshare:hover{background:#d8b56f}
+@media(max-width:480px){.hshare span{display:none}.hshare{width:38px;padding:0;justify-content:center}}
+.smenu{position:absolute;right:0;top:46px;background:#fff;border-radius:10px;box-shadow:0 8px 30px #0006;display:grid;min-width:170px;overflow:hidden;z-index:9}
+.smenu[hidden]{display:none}
+.smenu a,.smenu button{padding:12px 16px;color:#151618;text-decoration:none;font:600 15px Barlow,sans-serif;background:none;border:0;text-align:left;cursor:pointer}
+.smenu a:hover,.smenu button:hover{background:#f3efe6}
 .redes{display:flex;flex-wrap:wrap;gap:10px 22px}.redes a{display:inline-flex;align-items:center;gap:8px;color:var(--dirt);text-decoration:none;font-weight:600;min-height:44px}.redes a:hover span{text-decoration:underline}
 
 .pista .pgrid{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:clamp(24px,4vw,56px);align-items:center}
@@ -190,7 +198,7 @@ footer .brand{color:#fff;margin-bottom:12px}
 <header class="top">
   <a class="brand" href="#inicio"><img src="img/simbolo.svg?v=2" alt="" width="40" height="28"> Legado <small>BMX Racing</small></a>
   <nav><a href="#pista">La pista</a><a href="#metodo">Método</a><a href="#niveles">Niveles</a><a href="#horarios">Horarios</a><a href="#precios">Precios</a><a href="#inscripcion">Inscripción</a></nav>
-  <div class="hredes"><a href="https://www.instagram.com/legadobmxracing/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://www.facebook.com/legadobmxracing" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v6h4v-6h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"/></svg></a></div>
+  <div class="hredes"><a href="https://www.instagram.com/legadobmxracing/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://www.facebook.com/legadobmxracing" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v6h4v-6h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"/></svg></a><button type="button" class="hshare" id="compartir" aria-label="Compartir la página"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" stroke="currentColor" stroke-width="2"/></svg><span>Compartir</span></button><div class="smenu" id="smenu" hidden><a id="sWa" target="_blank" rel="noopener">WhatsApp</a><a id="sFb" target="_blank" rel="noopener">Facebook</a><button type="button" id="sCopy">Copiar liga</button></div></div>
 </header>
 
 <section class="band hero" id="inicio">
@@ -474,5 +482,11 @@ footer .brand{color:#fff;margin-bottom:12px}
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>for(const v of document.querySelectorAll('.pista video'))v.addEventListener('click',()=>{if(!v.controls){v.controls=true;v.play()}},{once:false});document.addEventListener('play',e=>{for(const o of document.querySelectorAll('.pista video'))if(o!==e.target)o.pause()},true);</script>
+<script>(()=>{const url="https://legadobmx.com/",txt="Legado BMX Racing: escuela de BMX en Chihuahua. Inscripción gratis en enero 🏁",m=document.getElementById("smenu");
+document.getElementById("sWa").href="https://wa.me/?text="+encodeURIComponent(txt+" "+url);
+document.getElementById("sFb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
+document.getElementById("compartir").addEventListener("click",async(e)=>{e.stopPropagation();if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:"Legado BMX Racing",text:txt,url});}catch{}return;}m.hidden=!m.hidden;});
+document.getElementById("sCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url);document.getElementById("sCopy").textContent="¡Liga copiada!";setTimeout(()=>{document.getElementById("sCopy").textContent="Copiar liga";m.hidden=true},1400)}catch{prompt("Copia la liga:",url)}});
+document.addEventListener("click",(e)=>{if(!m.hidden&&!m.contains(e.target))m.hidden=true;});})();</script>
 </body>
 </html>
