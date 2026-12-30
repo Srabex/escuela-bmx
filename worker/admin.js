@@ -41,7 +41,7 @@ export const NIVELES = ["Semillero", "Nivel 1", "Nivel 2", "Por evaluar"];
 export const ESTADOS = ["activo", "baja"];
 export const CONCEPTOS = ["Mensualidad", "Inscripción", "Clase muestra", "Otro"];
 export const METODOS = ["Efectivo", "Transferencia", "Otro"];
-export const cuotaDe = (nivel) => (nivel === "Semillero" ? 1200 : 1000);
+export const cuotaDe = (nivel) => 1000;
 
 let listo = false;
 export async function asegurarTablasAdmin(db, esquemaRegistros) {

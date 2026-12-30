@@ -217,7 +217,7 @@ const hoy = () => { const d = new Date(); return new Date(d.getTime() - d.getTim
 const mesNombre = (m) => MESES[+m.slice(5) - 1] + " " + m.slice(0, 4);
 const mesCorto = (m) => MESES[+m.slice(5) - 1].slice(0, 3) + " " + m.slice(2, 4);
 const sumarMes = (m, n) => { let y = +m.slice(0, 4), mm = +m.slice(5) - 1 + n; y += Math.floor(mm / 12); mm = ((mm % 12) + 12) % 12; return y + "-" + String(mm + 1).padStart(2, "0"); };
-const cuotaDe = (n) => (n === "Semillero" ? 1200 : 1000);
+const cuotaDe = (n) => 1000;
 const primerNombre = (s) => String(s || "").trim().split(/\s+/)[0] || "";
 const wa = (tel, msg) => "https://wa.me/52" + String(tel || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
 const nivelTag = (n) => `<span class="nivel ${esc(String(n).split(" ")[0])}">${esc(n)}</span>`;

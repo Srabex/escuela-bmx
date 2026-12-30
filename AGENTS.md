@@ -25,7 +25,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 
 - `public/admin.html` + `worker/admin.js` (rutas `/admin` y `/api/admin/*`). Misma D1 `centaurosbmx`; tablas nuevas que se crean solas: `alumnos` (nombre, edad, nivel Semillero/Nivel 1/Nivel 2/Por evaluar, estado activo/baja, cuota, alta, tutor, parentesco, telefono, correo, notas, registro_id) y `pagos` (alumno_id, concepto Mensualidad/Inscripción/Clase muestra/Otro, mes YYYY-MM, monto, fecha, metodo, nota, registro_por = correo del admin).
 - Pestañas: **Cobranza** (por mes: pagado / debe / meses atrás, botón Registrar pago y Recordar por WhatsApp al tutor), **Alumnos** (buscar, filtros, editar, historial, descargar CSV), **Lista de espera** (Inscribir → pasa a alumnos con cuota de su nivel; WhatsApp marca "contactado"; Descartar), **Pagos del mes** (por fecha de pago, total por forma de pago, borrar).
-- Mensualidades empiezan en `INICIO = "2027-01"` (en `admin.html`); un alumno debe desde max(INICIO, mes de alta). Cuota por defecto: Semillero $1,200, demás $1,000 (editable por alumno para descuentos).
+- Mensualidades empiezan en `INICIO = "2027-01"` (en `admin.html`); un alumno debe desde max(INICIO, mes de alta). Cuota por defecto: $1,000 para todos (desde 30 dic 2026) (editable por alumno para descuentos).
 - **Acceso:** Cloudflare Access (team `asesorsebas`), app con rutas `centaurosbmxrace.com/admin` y `centaurosbmxrace.com/api/admin`. El Worker verifica el token de Access (`ACCESS_TEAM`, `ACCESS_AUD`) y que el correo esté en `ADMIN_EMAILS` (vars en `wrangler.jsonc`). Si `ACCESS_AUD` está vacío el panel responde 403 (cerrado, nunca abierto). App de Access "Centauros Panel" creada el 28 nov 2026 (One-time PIN, sesión 1 mes, política "dmins Centauros"); para dar acceso a alguien: agregar su correo en esa política Y en `ADMIN_EMAILS`. 21 dic 2026: jorgeaacostaf@gmail.com agregado a `ADMIN_EMAILS` (falta agregarlo en la política de Access).
 - Probar en local: `node herramientas/dev.mjs` → http://localhost:8787/admin (D1 simulada con `node:sqlite`, sin login gracias a `DEV_EMAIL` solo en localhost).
 
@@ -50,7 +50,7 @@ Escuela presencial de BMX Race en Chihuahua. Proyecto con Jorge Acosta; Sebas ll
 - Sedes: pista **La Cantera** (Parque Extremo La Cantera) y **ciclopista de la Ciudad Deportiva**. Bowl: lugar pendiente.
 - Horario: martes y jueves 6:00 pm pista; miércoles 6:00 pm ciclopista; sábado 9:00 am bowl. Semillero martes y jueves 5:00 pm (30 dic 2026).
 - Edades: Semillero de 3–4 a 6 años con bici de balance (strider); de 6 en adelante, ya con pedales, entrenan con los demás. Después del Semillero hay 2 niveles: Nivel 1 = principiante e intermedio; Nivel 2 = experto.
-- Precios tentativos: Semillero $1,200/mes; demás $1,000/mes. Inscripción $1,000 (Semillero y Niveles), gratis por apertura en enero 2027 (30 dic 2026). Clase muestra: por WhatsApp.
+- Precios: **$1,000/mes Semillero y Niveles 1 y 2** (30 dic 2026; antes Semillero $1,200). Inscripción $1,000 (Semillero y Niveles), gratis por apertura en enero 2027 (30 dic 2026). Clase muestra: por WhatsApp.
 - Entrenador principal: **Fabián** (corredor de BMX). Auxiliares sin nombre todavía (Carlos Luis Mateo no ha confirmado: no ponerlo).
 - Ya tienen sensores y ProGate.
 - Gimnasio, nutriólogo y psicólogo deportivo: ideas de Jorge, sin convenio todavía (marcados como pendiente).
