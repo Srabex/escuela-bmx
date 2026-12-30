@@ -3,11 +3,11 @@ Fuentes locales: Anton (inclinada) en lugar de Barlow Condensed y Fira Sans en l
 from playwright.sync_api import sync_playwright
 import os, sys
 R = '/home/claude/escuela-bmx/'
-FOTO = sys.argv[1] if len(sys.argv) > 1 else 'salto.webp'
+FOTO = sys.argv[1] if len(sys.argv) > 1 else 'curva.webp'
 H = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1080px;height:1920px;position:relative;overflow:hidden;background:#151618;color:#fff;font-family:'Fira Sans',sans-serif}}
-.ph{{position:absolute;inset:0 0 auto 0;height:1100px;background:url(file://{R}public/img/pista/{FOTO}) center 15%/cover}}
+.ph{{position:absolute;inset:0 0 auto 0;height:1100px;background:url(file://{R}public/img/pista/{FOTO}) center 25%/cover}}
 .sh{{position:absolute;inset:0;background:linear-gradient(#151618cc 0,#15161800 300px,#15161800 420px,#151618d0 700px,#151618f5 980px,#151618 1100px)}}
 .logo{{position:absolute;top:90px;left:80px;width:470px}}
 .t{{position:absolute;left:80px;right:80px;bottom:190px}}
